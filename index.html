@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Freedom</title>
+<meta name="claude:search" content="A personal mobile app for building social confidence through five daily approach missions. Take a short level test, then work through one mission at a time, score how it went from 1 to 5 and get a coaching tip for next time. Warm beige and sage design, like a habit tracker or coaching app.">
+<meta name="theme-color" content="#f5ead8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Social Freedom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
+<style>html,body{background:#f5ead8}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Social Freedom">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111311;--sf:#1a1c1a;--sf2:#272a27;--tx:#ecebe5;--mu:#9b9f98;--ln:rgba(255,255,255,.08);--ac:#a5c3a7;--acT:#0f140f;--acS:rgba(165,195,167,.12);--outer:#0a0b0a}
+html,body{margin:0;background:var(--outer);color:var(--tx);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+textarea::placeholder{color:var(--mu);opacity:.75}
+a{color:var(--ac)}a:hover{color:var(--tx)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--sf2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ac);margin-top:-11px;border:4px solid var(--sf)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--sf2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ac);border:4px solid var(--sf)}
+input[type=time]{color-scheme:dark}
+::-webkit-scrollbar{width:0;height:0}
+@keyframes sfUp{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sfFade{from{opacity:0}to{opacity:1}}
+@keyframes sfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<script src="sf-data.js"></script>
+<script src="missions.js"></script>
+<script src="coach.js"></script>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--outer);padding:{{ outerPad }}">
+<div style="{{ phoneStyle }}">
+
+<sc-if value="{{ framed }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;z-index:60;pointer-events:none;font-size:15px;font-weight:600;color:var(--tx)">
+<span>9:41</span>
+<div style="position:absolute;left:50%;top:11px;transform:translateX(-50%);width:122px;height:34px;border-radius:20px;background:#000"></div>
+<span style="display:flex;gap:5px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:var(--tx)"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid var(--tx)"></span></span>
+</div>
+</sc-if>
+
+<!-- ONBOARDING -->
+<sc-if value="{{ showOnboarding }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:{{ topPad }} 24px {{ botPad }};animation:sfFade .4s ease">
+<sc-if value="{{ obNotWelcome }}">
+<div style="display:flex;align-items:center;gap:14px;height:44px">
+<button onClick="{{ obBack }}" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:18px;color:var(--tx)">‹</button>
+<div style="flex:1;display:flex;gap:4px">
+<sc-for list="{{ obDots }}" as="dot" hint-placeholder-count="8"><div style="flex:1;height:3px;border-radius:3px;background:{{ dot.bg }}"></div></sc-for>
+</div>
+</div>
+<div style="margin-top:32px;display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:34px;line-height:1.1;letter-spacing:-.01em;text-wrap:pretty">{{ obTitle }}</h1>
+<p style="margin:0;color:var(--mu);font-size:15px;line-height:1.5;text-wrap:pretty">{{ obSub }}</p>
+</div>
+</sc-if>
+
+<div style="flex:1;overflow-y:auto;margin:24px -24px 0;padding:0 24px 16px">
+<sc-if value="{{ obIsWelcome }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-bottom:12px">
+<div style="font-size:11px;letter-spacing:.24em;color:var(--ac);font-weight:500">{{ t.brand }}</div>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:52px;line-height:1.02;letter-spacing:-.02em"><span>{{ t.tag1 }}</span><br><span>{{ t.tag2 }}</span><br><span style="font-style:italic;color:var(--ac)">{{ t.tag3 }}</span></h1>
+<p style="margin:0;color:var(--mu);font-size:16px;line-height:1.55;text-wrap:pretty">{{ t.welcomeBody }}</p>
+<p style="margin:0;color:var(--mu);font-size:12px;line-height:1.5;opacity:.85">{{ t.notTherapy }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ obS1 }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:30px">
+<div style="font-family:Newsreader,Georgia,serif;font-weight:300;font-size:120px;line-height:1;color:var(--ac)">{{ obConf }}</div>
+<div style="color:var(--mu);font-size:13px">/ 10</div>
+<div style="width:100%;margin-top:28px"><input type="range" min="0" max="10" step="1" value="{{ obConf }}" onChange="{{ onObConf }}"></div>
+<div style="width:100%;display:flex;justify-content:space-between;color:var(--mu);font-size:12px"><span>{{ t.low }}</span><span>{{ t.high }}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ obIsChips }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ obChips }}" as="c" hint-placeholder-count="9"><button onClick="{{ c.toggle }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;transition:all .2s">{{ c.label }}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ obS6 }}">
+<div style="display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.perDayLabel }}</div>
+<div style="display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:999px">
+<sc-for list="{{ perDaySeg }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.toggle }}" style="flex:1;height:40px;border:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:15px;font-weight:500">{{ s.label }}</button></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.startDiff }}</div>
+<sc-for list="{{ obDiff }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.toggle }}" style="text-align:left;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:var(--tx);transition:all .2s">
+<span style="font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1;color:var(--ac);width:18px">{{ o.num }}</span>
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">{{ o.name }}</span><span style="font-size:13px;color:var(--mu);line-height:1.45">{{ o.desc }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ obS7 }}">
+<div style="display:flex;flex-direction:column;gap:2px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:6px 16px">
+<sc-for list="{{ reminderRows }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;min-height:58px;border-bottom:1px solid var(--ln)">
+<span style="flex:1;font-size:15px">{{ r.label }}</span>
+<input type="time" value="{{ r.time }}" onChange="{{ r.onTime }}" style="background:var(--sf2);border:none;border-radius:10px;padding:6px 8px;font-size:14px;color:var(--tx)">
+<button onClick="{{ r.toggle }}" style="position:relative;width:50px;height:30px;border-radius:999px;border:none;background:{{ r.swBg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ r.knobX }};width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
+</div>
+</sc-for>
+</div>
+<p style="margin:14px 2px 0;color:var(--mu);font-size:12px;line-height:1.5">{{ t.remNote }}</p>
+</sc-if>
+
+<sc-if value="{{ obS8 }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ obSummary }}" as="s" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;font-size:15px"><span style="width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none"></span><span>{{ s.text }}</span></div>
+</sc-for>
+<p style="margin:18px 2px 0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--tx)">{{ obQuote }}</p>
+</div>
+</sc-if>
+</div>
+
+<button onClick="{{ obNext }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:16px;font-weight:500;margin-top:12px">{{ obNextLabel }}</button>
+</div>
+</sc-if>
+
+<!-- LEVEL ASSESSMENT -->
+<sc-if value="{{ showAssess }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:{{ topPad }} 24px {{ botPad }};animation:sfFade .4s ease">
+
+<sc-if value="{{ asIntro }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding-bottom:12px">
+<span style="font-size:11px;letter-spacing:.24em;color:var(--ac);font-weight:600">SOCIAL FREEDOM</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:46px;line-height:1.04;letter-spacing:-.02em">Less fear.<br>More connection.<br><span style="font-style:italic;color:var(--ac)">Let's find your level.</span></h1>
+<p style="margin:0;color:var(--mu);font-size:16px;line-height:1.55">Eight quick questions about where you are with approaching women today. Your answers set your starting level, so you skip what's already easy and work on what isn't.</p>
+<button onClick="{{ asStart }}" style="height:56px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-family:Newsreader,Georgia,serif;font-size:19px">Start, 1 minute</button>
+<sc-if value="{{ asCanCancel }}"><button onClick="{{ asCancel }}" style="height:44px;border:none;background:transparent;color:var(--mu);font-size:14px">Keep my current level</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ asQ }}">
+<div style="display:flex;align-items:center;gap:14px;height:44px">
+<button onClick="{{ asBack }}" aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:18px;color:var(--tx)">‹</button>
+<div style="flex:1;display:flex;gap:4px"><sc-for list="{{ asDots }}" as="dot" hint-placeholder-count="8"><div style="flex:1;height:3px;border-radius:3px;background:{{ dot.bg }}"></div></sc-for></div>
+</div>
+<span style="margin-top:30px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ac)">{{ asNum }}</span>
+<h1 style="margin:10px 0 0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:31px;line-height:1.12;letter-spacing:-.01em;text-wrap:pretty">{{ asQText }}</h1>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:26px">
+<sc-for list="{{ asOpts }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="min-height:58px;padding:12px 18px;border-radius:22px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:var(--tx);text-align:left;font-size:16px;line-height:1.35;display:flex;align-items:center;gap:12px"><span style="width:22px;height:22px;flex:none;border-radius:50%;border:2px solid {{ o.dot }};background:{{ o.fill }}"></span>{{ o.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ asResult }}">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;padding-top:20px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ac)">Your starting level</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:46px;line-height:1.02">{{ asLevelName }}</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:var(--mu)">{{ asLevelGoal }}</p>
+<div style="display:flex;gap:6px;align-items:center">
+<sc-for list="{{ asLevels }}" as="l" hint-placeholder-count="6"><button onClick="{{ l.pick }}" aria-label="{{ l.aria }}" style="flex:1;height:40px;border-radius:14px;border:1px solid {{ l.bd }};background:{{ l.bg }};color:{{ l.fg }};font-family:Newsreader,Georgia,serif;font-size:17px">{{ l.num }}</button></sc-for>
+</div>
+<span style="font-size:12px;color:var(--mu)">Tap another number if you want to start lower or higher.</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mu)">Already solid</span>
+<span style="font-size:14px;line-height:1.5">{{ asStrong }}</span>
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mu);margin-top:4px">We'll work on</span>
+<span style="font-size:14px;line-height:1.5">{{ asWeak }}</span>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.5;color:var(--mu)">Your level moves with you: string together strong scores and you level up early, struggle and the missions ease off a little.</p>
+<button onClick="{{ asFinish }}" style="margin-top:auto;height:56px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-family:Newsreader,Georgia,serif;font-size:19px">Start my missions</button>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<!-- MAIN -->
+<sc-if value="{{ showMain }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ scrollRef }}" style="position:absolute;inset:0;overflow-y:auto;padding:{{ topPad }} 20px 130px">
+
+<!-- TODAY (missions, one at a time) -->
+<sc-if value="{{ isToday }}">
+<div style="position:relative;margin:0 -20px;padding:0 20px;overflow:hidden;animation:sfIn .35s ease">
+<div aria-hidden="true" style="position:absolute;right:-90px;top:-24px;width:260px;height:260px;border-radius:50%;background:var(--acS);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:12px">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--ac);white-space:nowrap">{{ dayPill }}</span>
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font-size:13px;font-weight:500;color:var(--mu)">{{ todayShort }}</span>
+<button onClick="{{ openSettings }}" aria-label="Settings" style="width:40px;height:40px;border-radius:50%;background:var(--sf);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:3px"><span style="width:4px;height:4px;border-radius:50%;background:var(--tx)"></span><span style="width:4px;height:4px;border-radius:50%;background:var(--tx)"></span><span style="width:4px;height:4px;border-radius:50%;background:var(--tx)"></span></button>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:3px;margin-top:6px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ac)">{{ progLine }}</span>
+<span style="font-size:13px;font-weight:500;color:var(--mu)">{{ weekLine }}</span>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div style="flex:1;height:4px;border-radius:4px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{ lvlPct }};background:var(--ac);transition:width .5s"></div></div><span style="font-size:11px;font-weight:600;color:var(--mu);white-space:nowrap">{{ lvlProg }}</span></div>
+</div>
+
+<sc-if value="{{ showLevelUp }}">
+<div style="background:var(--ac);color:var(--acT);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;animation:sfUp .45s ease">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.85">Level up</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1.1">{{ levelUpTitle }}</span>
+<span style="font-size:14px;line-height:1.45;opacity:.9">{{ levelUpBody }}</span>
+<button onClick="{{ levelUpOk }}" style="align-self:flex-start;margin-top:6px;height:40px;padding:0 16px;border-radius:999px;border:none;background:var(--bg);color:var(--tx);font-size:14px;font-weight:500">Let's go</button>
+</div>
+</sc-if>
+
+<div role="group" aria-label="Today's missions" style="display:flex;gap:10px;align-items:center">
+<sc-for list="{{ circles }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-label="{{ c.aria }}" aria-current="{{ c.cur }}" style="width:{{ c.size }};height:{{ c.size }};flex:none;border-radius:50%;padding:0;border:{{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};display:flex;align-items:center;justify-content:center;font-family:Newsreader,Georgia,serif;font-size:{{ c.fs }};transition:all .25s">{{ c.label }}</button>
+</sc-for>
+<span style="margin-left:auto;font-size:13px;color:var(--mu)"><span style="color:var(--tx);font-weight:600">{{ doneCount }}</span> / {{ totalCount }}</span>
+</div>
+
+<sc-if value="{{ showMission }}" hint-placeholder-val="{{ true }}">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac);margin-top:8px">{{ mHead }}</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:38px;line-height:1.06;letter-spacing:-.02em;text-wrap:pretty">{{ m.title }}</h1>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--sf2);color:var(--tx)">{{ m.where }}</span>
+<span style="font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--sf2);color:var(--tx)">{{ m.lvlName }}</span>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 40px rgba(60,45,20,.10);margin-top:4px">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mu)">Say it like this</span>
+<p style="margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;line-height:1.3;text-wrap:pretty">{{ m.say }}</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--mu)">{{ m.tip }}</p>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<span id="sfRateQ" style="font-size:14px;font-weight:600">How did you handle it?</span>
+<span style="font-size:13px;font-weight:600;color:var(--ac)">{{ rateLabel }}</span>
+</div>
+<div role="radiogroup" aria-labelledby="sfRateQ" style="display:flex;gap:8px">
+<sc-for list="{{ rateBtns }}" as="r" hint-placeholder-count="5">
+<button role="radio" aria-checked="{{ r.on }}" aria-label="{{ r.aria }}" onClick="{{ r.pick }}" style="flex:1;height:48px;border-radius:16px;border:1px solid {{ r.bd }};background:{{ r.bg }};color:{{ r.fg }};font-family:Newsreader,Georgia,serif;font-size:20px;transition:all .2s">{{ r.num }}</button>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span>Froze</span><span>Nailed it</span></div>
+</div>
+
+<button onClick="{{ doneMission }}" style="height:56px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);display:flex;align-items:center;justify-content:center;gap:8px;font-family:Newsreader,Georgia,serif;font-size:19px;opacity:{{ doneOp }};transition:opacity .2s">{{ doneText }}</button>
+<div style="display:flex;gap:8px">
+<button onClick="{{ swapMission }}" style="flex:1;height:44px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px;font-weight:500">Swap mission</button>
+<button onClick="{{ skipMission }}" style="flex:1;height:44px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px;font-weight:500">Not today</button>
+</div>
+<sc-if value="{{ hasDebrief }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac)">{{ deb.head }}</span>
+<sc-for list="{{ deb.items }}" as="a" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:700;color:var(--tx)">{{ a.lens }}</span>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--tx);opacity:.88">{{ a.text }}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ showCheer }}">
+<div style="background:var(--ac);color:var(--acT);border-radius:40px;padding:30px 24px 24px;display:flex;flex-direction:column;gap:12px;margin-top:10px;animation:sfUp .45s ease">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8">{{ cheerKicker }}</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:36px;line-height:1.05">{{ cheerTitle }}</span>
+<p style="margin:0;font-size:15px;line-height:1.5;opacity:.9">{{ cheerBody }}</p>
+</div>
+<sc-if value="{{ askObstacle }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:600">What got in the way?</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ obChips }}" as="c" hint-placeholder-count="7"><button onClick="{{ c.pick }}" style="min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:13px;line-height:1.3;text-align:left">{{ c.label }}</button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasCheerAdvice }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac)">{{ cadv.head }}</span>
+<sc-for list="{{ cadv.items }}" as="a" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:700;color:var(--tx)">{{ a.lens }}</span>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--tx);opacity:.88">{{ a.text }}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<button onClick="{{ cheerNext }}" style="height:56px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);display:flex;align-items:center;justify-content:center;gap:8px;font-family:Newsreader,Georgia,serif;font-size:19px">{{ cheerBtn }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+</sc-if>
+
+<sc-if value="{{ showDayDone }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:40px;padding:28px 24px 24px;display:flex;flex-direction:column;gap:12px;margin-top:10px">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ac)">Day complete</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:34px;line-height:1.08">{{ dayDoneTitle }}</span>
+<p style="margin:0;font-size:15px;line-height:1.5;color:var(--mu)">{{ dayDoneBody }}</p>
+<div style="display:flex;gap:10px;margin-top:4px">
+<div style="flex:1;background:var(--sf2);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:2px"><span style="font-family:Newsreader,Georgia,serif;font-size:30px">{{ dayDoneCount }}</span><span style="font-size:12px;color:var(--mu)">missions done</span></div>
+<div style="flex:1;background:var(--sf2);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:2px"><span style="font-family:Newsreader,Georgia,serif;font-size:30px">{{ dayDoneAvg }}</span><span style="font-size:12px;color:var(--mu)">average score</span></div>
+</div>
+<button onClick="{{ go.journal }}" style="align-self:flex-start;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px;font-weight:500;margin-top:4px">Write tonight's journal</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+<!-- JOURNEY -->
+<sc-if value="{{ isJourney }}">
+<div style="display:flex;flex-direction:column;gap:16px;animation:sfIn .35s ease">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em">{{ t.journey }}</h1>
+<p style="margin:0;color:var(--mu);font-size:14px;line-height:1.5">{{ t.journeySub }}</p>
+</div>
+<div style="display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:999px">
+<sc-for list="{{ periodSeg }}" as="s" hint-placeholder-count="4"><button onClick="{{ s.toggle }}" style="flex:1;height:36px;border:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:500">{{ s.label }}</button></sc-for>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:4px"><sc-for list="{{ phaseSegs }}" as="g" hint-placeholder-count="6"><div style="flex:1;height:6px;border-radius:6px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{ g.w }};background:var(--ac)"></div></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ phaseLabel }}</span>
+<sc-for list="{{ phaseGoals }}" as="g" hint-placeholder-count="3"><span style="font-size:14px;line-height:1.45;color:var(--tx)">— {{ g.text }}</span></sc-for>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+<sc-for list="{{ statTiles }}" as="s" hint-placeholder-count="4">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:2px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:38px;line-height:1.05">{{ s.value }}</span>
+<span style="font-size:13px;color:var(--mu)">{{ s.label }}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<span style="font-size:15px;font-weight:500">{{ t.apprChart }}</span>
+<span style="display:flex;gap:12px;font-size:12px;color:var(--mu)"><span style="display:flex;gap:5px;align-items:center"><span style="width:8px;height:8px;border-radius:2px;background:var(--sf2);border:1px solid var(--mu)"></span>{{ t.expectedL }}</span><span style="display:flex;gap:5px;align-items:center"><span style="width:8px;height:8px;border-radius:2px;background:var(--ac)"></span>{{ t.actualL }}</span></span>
+</div>
+<div style="display:flex;align-items:flex-end;gap:6px;height:110px;border-bottom:1px solid var(--ln)">
+<sc-for list="{{ apprBars }}" as="b" hint-placeholder-count="10">
+<div style="flex:1;display:flex;align-items:flex-end;gap:2px;height:100%"><div style="flex:1;height:{{ b.e }};background:var(--sf2);border-radius:3px 3px 0 0;transition:height .5s"></div><div style="flex:1;height:{{ b.a }};background:var(--ac);border-radius:3px 3px 0 0;transition:height .5s"></div></div>
+</sc-for>
+</div>
+<span style="font-size:13px;color:var(--mu);line-height:1.45">{{ apprSummary }}</span>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:500">{{ t.confChart }}</span><span style="font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--ac)">{{ confAvg }}</span></div>
+<div style="display:flex;align-items:flex-end;gap:6px;height:80px;border-bottom:1px solid var(--ln)">
+<sc-for list="{{ confBars }}" as="b" hint-placeholder-count="10"><div style="flex:1;height:{{ b.h }};background:{{ b.bg }};border-radius:3px 3px 0 0;transition:height .5s"></div></sc-for>
+</div>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:15px;font-weight:500">{{ t.feltTitle }}</span>
+<sc-for list="{{ ratingRows }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--mu)">{{ r.label }}</span><span>{{ r.val }}</span></div>
+<div style="height:4px;border-radius:4px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{ r.w }};background:var(--ac);transition:width .5s"></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:500">{{ t.envTitle }}</span>
+<sc-if value="{{ envEmpty }}"><span style="font-size:13px;color:var(--mu);line-height:1.45">{{ t.envEmpty }}</span></sc-if>
+<sc-for list="{{ envRows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="width:110px;flex:none">{{ r.label }}</span><div style="flex:1;height:4px;border-radius:4px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{ r.w }};background:var(--ac)"></div></div><span style="font-size:12px;color:var(--mu);width:28px;text-align:right">{{ r.n }}</span></div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.badgesTitle }} · {{ badgeCount }}</span>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+<sc-for list="{{ badges }}" as="b" hint-placeholder-count="10">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;opacity:{{ b.op }}">
+<div style="width:30px;height:30px;border-radius:50%;border:1.5px solid {{ b.ring }};background:{{ b.fill }};display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;transform:rotate(45deg);background:{{ b.core }}"></span></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:500">{{ b.name }}</span><span style="font-size:12px;color:var(--mu);line-height:1.4">{{ b.desc }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin:4px 4px 0;font-size:12px;color:var(--mu);line-height:1.5;text-align:center">{{ t.noScores }}</p>
+</div>
+</sc-if>
+
+<!-- JOURNAL -->
+<sc-if value="{{ isJournal }}">
+<div style="display:flex;flex-direction:column;gap:14px;animation:sfIn .35s ease">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<button onClick="{{ jPrev }}" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:18px">‹</button>
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ jDateLabel }}</span>
+<button onClick="{{ jNext }}" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:18px;opacity:{{ jNextOp }}">›</button>
+</div>
+<h1 style="margin:4px 0 0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em">{{ t.journal }}</h1>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:20px">{{ t.moodQ }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ moodChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.toggle }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px">{{ c.label }}</button></sc-for></div>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500;margin-bottom:6px">{{ t.feltToday }}</span>
+<sc-for list="{{ jSliders }}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ s.label }}</span><span style="color:var(--ac);font-weight:500">{{ s.str }}</span></div>
+<input type="range" min="0" max="10" step="1" value="{{ s.val }}" onChange="{{ s.onChange }}">
+</div>
+</sc-for>
+</div>
+
+<sc-for list="{{ jQuestions }}" as="q" hint-placeholder-count="10">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;line-height:1.4"><span style="color:var(--ac);font-weight:600;margin-right:8px">{{ q.n }}</span>{{ q.q }}</span>
+<textarea value="{{ q.val }}" onChange="{{ q.onChange }}" placeholder="{{ t.writeHere }}" rows="2" style="width:100%;resize:none;background:var(--sf2);border:none;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:52px"></textarea>
+</div>
+</sc-for>
+
+<div style="background:var(--acS);border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.weekly }}</span>
+<span style="font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;line-height:1.3">{{ t.weeklyQ }}</span>
+<textarea value="{{ jWeekly }}" onChange="{{ onJWeekly }}" placeholder="{{ t.writeHere }}" rows="3" style="width:100%;resize:none;background:var(--bg);border:none;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:72px"></textarea>
+</div>
+
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:20px">{{ t.free }}</span>
+<textarea value="{{ jFree }}" onChange="{{ onJFree }}" placeholder="{{ t.freePh }}" rows="5" style="width:100%;resize:none;background:var(--sf2);border:none;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;outline:none;color:var(--tx);field-sizing:content;min-height:120px"></textarea>
+</div>
+<span style="font-size:12px;color:var(--mu);text-align:center">{{ t.autosave }}</span>
+
+<sc-if value="{{ hasJHistory }}">
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.history }}</span>
+<sc-for list="{{ jHistory }}" as="h" hint-placeholder-count="3">
+<button onClick="{{ h.open }}" style="text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:var(--tx)"><span style="font-size:12px;color:var(--mu)">{{ h.date }}</span><span style="font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">{{ h.snippet }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- LEARN -->
+<sc-if value="{{ isLearn }}">
+<div style="display:flex;flex-direction:column;gap:14px;animation:sfIn .35s ease">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em">{{ t.learn }}</h1>
+<p style="margin:0;color:var(--mu);font-size:14px;line-height:1.5">{{ t.learnSub }}</p>
+</div>
+<sc-for list="{{ lessons }}" as="l" hint-placeholder-count="8">
+<button onClick="{{ l.open }}" style="text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px;color:var(--tx)">
+<span style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu)"><span style="padding:3px 9px;border-radius:999px;background:{{ l.tagBg }};color:{{ l.tagFg }};font-weight:500">{{ l.tag }}</span><span>{{ l.min }}</span><span style="margin-left:auto;color:var(--ac)">{{ l.readLbl }}</span></span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.15">{{ l.title }}</span>
+<span style="font-size:14px;color:var(--mu);line-height:1.45">{{ l.sum }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- COACH -->
+<sc-if value="{{ isCoach }}">
+<div style="display:flex;flex-direction:column;gap:14px;animation:sfIn .35s ease">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.24em;color:var(--ac);font-weight:500">MY SOCIAL COACH</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:34px;line-height:1.1;letter-spacing:-.01em;text-wrap:pretty">{{ coachHead }}</h1>
+<p style="margin:0;color:var(--mu);font-size:14px;line-height:1.5">{{ coachSubline }}</p>
+</div>
+
+<sc-if value="{{ coachIdle }}" hint-placeholder-val="{{ true }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:4px 18px">
+<sc-for list="{{ coachSits }}" as="s" hint-placeholder-count="10">
+<button onClick="{{ s.open }}" style="width:100%;text-align:left;min-height:54px;display:flex;align-items:center;gap:12px;background:transparent;border:none;border-bottom:1px solid var(--ln);font-size:15px;color:var(--tx)"><span style="flex:1">{{ s.label }}</span><span style="color:var(--mu)">›</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ hasCoachHist }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.coachPast }}</span>
+<sc-for list="{{ coachHist }}" as="h" hint-placeholder-count="2"><div style="background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--mu)">{{ h.date }}</span><span style="font-size:14px">{{ h.label }}</span></div></sc-for>
+</div>
+</sc-if>
+<p style="margin:4px;font-size:12px;color:var(--mu);line-height:1.55">{{ t.coachDisc }}</p>
+</sc-if>
+
+<sc-if value="{{ coachActive }}">
+<button onClick="{{ coachReset }}" style="align-self:flex-start;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:13px;color:var(--mu)">‹ {{ t.situations }}</button>
+<sc-for list="{{ coachThread }}" as="m" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="align-self:flex-start;max-width:86%;background:var(--sf);border:1px solid var(--ln);border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:15px;line-height:1.45">{{ m.q }}</div>
+<div style="align-self:flex-end;max-width:86%;background:var(--acS);border-radius:18px 18px 6px 18px;padding:12px 14px;font-size:15px;line-height:1.45">{{ m.a }}</div>
+</div>
+</sc-for>
+<sc-if value="{{ coachAsking }}">
+<div style="display:flex;flex-direction:column;gap:12px;animation:sfIn .3s ease">
+<div style="align-self:flex-start;max-width:86%;background:var(--sf);border:1px solid var(--ln);border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:15px;line-height:1.45">{{ coachQ }}</div>
+<sc-if value="{{ coachIsEmo }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ emoChips }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.toggle }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px">{{ c.label }}</button></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-top:4px"><span>{{ t.intensity }}</span><span style="color:var(--ac)">{{ coachInt }}/10</span></div>
+<input type="range" min="0" max="10" step="1" value="{{ coachInt }}" onChange="{{ onCoachInt }}">
+</sc-if>
+<sc-if value="{{ coachIsText }}">
+<textarea value="{{ coachDraft }}" onChange="{{ onCoachDraft }}" placeholder="{{ t.writeHere }}" rows="3" style="width:100%;resize:none;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:80px"></textarea>
+</sc-if>
+<div style="display:flex;gap:8px">
+<button onClick="{{ coachNext }}" style="height:44px;padding:0 22px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">{{ t.nextQ }}</button>
+<button onClick="{{ coachSkip }}" style="height:44px;padding:0 14px;border:none;background:transparent;font-size:14px;color:var(--mu)">{{ t.skip }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ coachDone }}">
+<div style="display:flex;flex-direction:column;gap:10px;animation:sfIn .35s ease">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.cFacts }}</span><span style="font-size:14px;line-height:1.4">{{ cSum.facts }}</span></div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.cInterp }}</span><span style="font-size:14px;line-height:1.4;font-style:italic">{{ cSum.interp }}</span></div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.cCtrl }}</span><span style="font-size:14px;line-height:1.4">{{ cSum.ctrl }}</span></div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.cNctrl }}</span><span style="font-size:14px;line-height:1.4;color:var(--mu)">{{ cSum.nctrl }}</span></div>
+</div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--mu)">{{ t.cDiff }}</p>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.cHonest }}</span><span style="font-size:15px;line-height:1.5">{{ cSum.push }}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.cReframe }}</span><span style="font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.35">{{ cSum.reframe }}</span></div>
+</div>
+<div style="background:var(--acS);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.cAction }}</span><span style="font-size:15px;line-height:1.5">{{ cSum.action }}</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onClick="{{ coachSave }}" style="height:44px;padding:0 20px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">{{ t.cSave }}</button>
+<button onClick="{{ coachReset }}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.cNew }}</button>
+</div>
+<p style="margin:4px;font-size:12px;color:var(--mu);line-height:1.55">{{ t.cPro }}</p>
+</div>
+</sc-if>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<!-- TAB BAR -->
+<div style="position:absolute;left:0;right:0;bottom:0;padding:8px 10px {{ botPad }};background:var(--bg);border-top:1px solid var(--ln);display:flex;z-index:20">
+<button onClick="{{ go.today }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.today }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><circle cx="11" cy="11" r="7.5"></circle><circle cx="11" cy="11" r="2.5" style="fill:currentColor;stroke:none"></circle></svg><span>{{ t.tabToday }}</span></button>
+<button onClick="{{ go.journey }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.journey }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="3" y="12" width="3.5" height="7" rx="1"></rect><rect x="9.25" y="8" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1"></rect></svg><span>{{ t.tabJourney }}</span></button>
+<button onClick="{{ go.journal }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.journal }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="4" y="3" width="14" height="16" rx="3"></rect><line x1="8" y1="8.5" x2="14" y2="8.5"></line><line x1="8" y1="12.5" x2="12.5" y2="12.5"></line></svg><span>{{ t.tabJournal }}</span></button>
+<button onClick="{{ go.learn }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.learn }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><path d="M11 3 L19 11 L11 19 L3 11 Z"></path></svg><span>{{ t.tabLearn }}</span></button>
+<button onClick="{{ go.coach }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.coach }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><circle cx="8.5" cy="11" r="5.5"></circle><circle cx="13.5" cy="11" r="5.5"></circle></svg><span>{{ t.tabCoach }}</span></button>
+</div>
+
+<!-- CHALLENGE SHEET -->
+<sc-if value="{{ sheetOpen }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:30;animation:sfFade .25s ease"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;max-height:94%;overflow-y:auto;background:var(--bg);border-radius:30px 30px 0 0;z-index:31;padding:10px 22px {{ botPad }};animation:sfUp .35s cubic-bezier(.2,.8,.2,1);border-top:1px solid var(--ln)">
+<div style="display:flex;justify-content:center;padding:4px 0 10px"><div style="width:38px;height:5px;border-radius:5px;background:var(--sf2)"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ sh.cat }} · {{ sh.level }}</span>
+<button onClick="{{ closeSheet }}" style="height:36px;padding:0 12px;border:none;background:transparent;color:var(--mu);font-size:14px">{{ t.close }}</button>
+</div>
+<p style="margin:10px 0 20px;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:25px;line-height:1.25;text-wrap:pretty">{{ sh.text }}</p>
+
+<sc-if value="{{ sh.isBefore }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.beforeTitle }}</span>
+<div><div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ t.apprNow }}</span><span style="color:var(--ac);font-weight:500">{{ sh.apprStr }}/10</span></div><input type="range" min="0" max="10" step="1" value="{{ sh.appr }}" onChange="{{ sh.onAppr }}"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.fearQ }}</span><textarea value="{{ sh.fear }}" onChange="{{ sh.onFear }}" placeholder="{{ t.fearPh }}" rows="2" style="width:100%;resize:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:52px"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.intentQ }}</span><textarea value="{{ sh.intent }}" onChange="{{ sh.onIntent }}" placeholder="{{ t.intentPh }}" rows="1" style="width:100%;resize:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:48px"></textarea></div>
+<div style="display:flex;gap:8px">
+<button onClick="{{ sh.ready }}" style="flex:1;height:52px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:15px;font-weight:500">{{ t.imReady }}</button>
+<button onClick="{{ sh.skipPrep }}" style="height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:15px">{{ t.skipPrep }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.isDo }}">
+<div style="display:flex;flex-direction:column;gap:16px;animation:sfIn .3s ease">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.doTitle }}</span>
+<p style="margin:0;font-size:16px;line-height:1.55;color:var(--tx);opacity:.9">{{ t.doBody }}</p>
+<sc-if value="{{ sh.hasTip }}"><div style="background:var(--acS);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5">{{ sh.tip }}</div></sc-if>
+<button onClick="{{ sh.didIt }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:16px;font-weight:500;margin-top:6px">{{ t.didIt }}</button>
+<div style="display:flex;gap:8px">
+<button onClick="{{ sh.couldnt }}" style="flex:1;height:48px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.couldnt }}</button>
+<button onClick="{{ sh.easier }}" style="flex:1;height:48px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.easierVersion }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.isAfter }}">
+<div style="display:flex;flex-direction:column;gap:18px;animation:sfIn .3s ease">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.afterTitle }}</span>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.triedQ }}</span>
+<div style="display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:999px"><sc-for list="{{ sh.triedSeg }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.toggle }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:500">{{ s.label }}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.feelQ }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ sh.feelChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.toggle }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px">{{ c.label }}</button></sc-for></div></div>
+<sc-if value="{{ sh.notNo }}">
+<div><div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ t.actualQ }}</span><span><span style="color:var(--mu);margin-right:10px">{{ sh.expectedStr }}</span><span style="color:var(--ac);font-weight:500">{{ sh.actualStr }}/10</span></span></div><input type="range" min="0" max="10" step="1" value="{{ sh.actual }}" onChange="{{ sh.onActual }}"></div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.happenedQ }}</span><textarea value="{{ sh.happened }}" onChange="{{ sh.onHappened }}" placeholder="{{ t.writeHere }}" rows="2" style="width:100%;resize:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:52px"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px">{{ t.learnedQ }}</span><textarea value="{{ sh.learned }}" onChange="{{ sh.onLearned }}" placeholder="{{ t.writeHere }}" rows="2" style="width:100%;resize:none;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;outline:none;color:var(--tx);field-sizing:content;min-height:52px"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:1.4">{{ t.valuesQ }}</span>
+<div style="display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:999px"><sc-for list="{{ sh.valuesSeg }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.toggle }}" style="flex:1;height:38px;border:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:500">{{ s.label }}</button></sc-for></div></div>
+<button onClick="{{ sh.save }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:16px;font-weight:500">{{ t.save }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.isSaved }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding:8px 0 4px;animation:sfIn .35s ease">
+<div style="width:52px;height:52px;border-radius:50%;background:var(--acS);display:flex;align-items:center;justify-content:center;color:var(--ac);font-size:22px">✓</div>
+<p style="margin:0;font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.3">{{ sh.msg }}</p>
+<sc-if value="{{ sh.hasCmp }}"><p style="margin:0;font-size:15px;line-height:1.5;color:var(--mu)">{{ sh.cmp }}</p></sc-if>
+<sc-if value="{{ sh.hasNotice }}"><div style="background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5">{{ sh.notice }}</div></sc-if>
+<button onClick="{{ closeSheet }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:16px;font-weight:500">{{ t.done }}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- LESSON -->
+<sc-if value="{{ lessonOpen }}">
+<div style="position:absolute;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding:{{ topPad }} 22px 60px;animation:sfUp .35s cubic-bezier(.2,.8,.2,1)">
+<button onClick="{{ closeLesson }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">‹ {{ t.learn }}</button>
+<div style="display:flex;flex-direction:column;gap:18px;margin-top:24px">
+<span style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu)"><span style="padding:3px 9px;border-radius:999px;background:{{ ls.tagBg }};color:{{ ls.tagFg }};font-weight:500">{{ ls.tag }}</span><span>{{ ls.min }}</span></span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:38px;line-height:1.08;letter-spacing:-.01em">{{ ls.title }}</h1>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.explain }}</span><p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">{{ ls.ex }}</p></div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.example }}</span><p style="margin:0;font-size:15px;line-height:1.55">{{ ls.eg }}</p></div>
+<div style="background:var(--acS);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600">{{ t.exercise }}</span><p style="margin:0;font-size:15px;line-height:1.55">{{ ls.exo }}</p></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.reflect }}</span><p style="margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:24px;line-height:1.3">{{ ls.q }}</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--ln);padding-top:16px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.reference }}</span><p style="margin:0;font-size:13px;line-height:1.55;color:var(--mu)">{{ ls.ref }}</p></div>
+<button onClick="{{ ls.markRead }}" style="height:52px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:15px;font-weight:500">{{ ls.readBtn }}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- SETTINGS -->
+<sc-if value="{{ settingsOpen }}">
+<div style="position:absolute;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:{{ topPad }} 20px 60px;animation:sfUp .35s cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:38px;letter-spacing:-.01em">{{ t.settings }}</h1>
+<button onClick="{{ closeSettings }}" style="height:40px;padding:0 16px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">{{ t.done }}</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px;margin-top:22px">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">Your level</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+<span style="flex:1;font-size:15px">{{ setLevel }}</span>
+<button onClick="{{ retakeAssess }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:13px;font-weight:500">Retake test</button>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.program }}</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span style="font-size:15px">{{ t.perDayLabel }}</span>
+<div style="display:flex;gap:4px;padding:3px;background:var(--sf2);border-radius:999px;width:120px"><sc-for list="{{ perDaySeg }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.toggle }}" style="flex:1;height:32px;border:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:500">{{ s.label }}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--ln);padding-top:14px"><span style="font-size:15px">{{ t.difficulty }}</span><span style="font-size:12px;color:var(--mu);line-height:1.45">{{ t.diffSub }}</span></div>
+<sc-for list="{{ levelRows }}" as="r" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="flex:1;font-size:14px;line-height:1.3">{{ r.label }}<br><span style="font-size:12px;color:var(--mu)">{{ r.name }}</span></span>
+<button onClick="{{ r.dec }}" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:16px">−</button>
+<span style="width:16px;text-align:center;font-family:Newsreader,Georgia,serif;font-size:20px;color:var(--ac)">{{ r.lvl }}</span>
+<button onClick="{{ r.inc }}" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:transparent;font-size:16px">+</button>
+</div>
+</sc-for>
+<div style="display:flex;gap:8px;border-top:1px solid var(--ln);padding-top:14px">
+<button onClick="{{ repeatPhase }}" style="flex:1;height:44px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.repeatPhase }}</button>
+<button onClick="{{ nextPhase }}" style="flex:1;height:44px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.nextPhase }}</button>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.envsLabel }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ envChips }}" as="c" hint-placeholder-count="13"><button onClick="{{ c.toggle }}" style="min-height:38px;padding:0 13px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px">{{ c.label }}</button></sc-for></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.reminders }}</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:2px 16px">
+<sc-for list="{{ reminderRows }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--ln)">
+<span style="flex:1;font-size:15px">{{ r.label }}</span>
+<input type="time" value="{{ r.time }}" onChange="{{ r.onTime }}" style="background:var(--sf2);border:none;border-radius:10px;padding:6px 8px;font-size:14px;color:var(--tx)">
+<button onClick="{{ r.toggle }}" style="position:relative;width:50px;height:30px;border-radius:999px;border:none;background:{{ r.swBg }};transition:background .2s;flex:none"><span style="position:absolute;top:2px;left:{{ r.knobX }};width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)"></span></button>
+</div>
+</sc-for>
+</div>
+<p style="margin:0 4px;font-size:12px;color:var(--mu);line-height:1.5">{{ t.remNote }}</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.data }}</span>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button onClick="{{ exportData }}" style="height:48px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);font-size:14px;text-align:left;padding:0 16px">{{ t.export }}</button>
+<button onClick="{{ pickImport }}" style="height:48px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);font-size:14px;text-align:left;padding:0 16px">{{ t.import }}</button>
+<input ref="{{ fileRef }}" type="file" accept="application/json,.json" onChange="{{ onImport }}" style="display:none">
+<button onClick="{{ loadDemo }}" style="height:48px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);font-size:14px;text-align:left;padding:0 16px">{{ t.demo }}</button>
+<sc-if value="{{ notConfirmDel }}" hint-placeholder-val="{{ true }}"><button onClick="{{ askDelete }}" style="height:48px;border-radius:16px;border:1px solid var(--ln);background:transparent;font-size:14px;text-align:left;padding:0 16px;color:#d98b7e">{{ t.deleteAll }}</button></sc-if>
+<sc-if value="{{ confirmDel }}"><div style="display:flex;gap:8px"><button onClick="{{ doDelete }}" style="flex:1;height:48px;border-radius:16px;border:none;background:#c4685a;color:#fff;font-size:14px;font-weight:500">{{ t.confirmDelete }}</button><button onClick="{{ cancelDelete }}" style="height:48px;padding:0 18px;border-radius:16px;border:1px solid var(--ln);background:transparent;font-size:14px">{{ t.cancel }}</button></div></sc-if>
+</div>
+<p style="margin:0 4px;font-size:12px;color:var(--mu);line-height:1.5">{{ t.storageNote }}</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">{{ t.about }}</span>
+<p style="margin:0 4px;font-size:13px;color:var(--mu);line-height:1.55">{{ t.aboutBody }}</p>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ hasToast }}">
+<div style="position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:70;background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;animation:sfIn .25s ease">{{ toast }}</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showFrame&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { ready: false, d: null, focus: null, cheer: null, as: null, asAns: [], tab: 'today', ob: 0, sheet: null, lesson: null, settings: false, coach: null, period: 30, jDate: null, framed: true, toast: null, confirmDel: false };
+  scrollRef = React.createRef();
+  fileRef = React.createRef();
+
+  componentDidMount() {
+    this.onResize = () => { const f = window.innerWidth > 520; if (f !== this.state.framed) this.setState({ framed: f }); };
+    this.onResize(); window.addEventListener('resize', this.onResize);
+    this.onVis = () => { if (document.visibilityState === 'visible' && this.state.d) this.ensureToday(); };
+    document.addEventListener('visibilitychange', this.onVis);
+    const go = () => {
+      if (!window.SF) { this.t0 = setTimeout(go, 40); return; }
+      let d = null; try { d = JSON.parse((localStorage.getItem('sf.v2') || localStorage.getItem('sf.v1'))); } catch (e) {}
+      if (d && d.profile) { d.profile.lang = 'en'; d.profile.theme = 'light'; }
+      this.setState({ ready: true, d: d && d.profile ? d : this.fresh() }, () => { this.applyTheme(); this.ensureToday(); this.cloudInit(); });
+    };
+    go();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('visibilitychange', this.onVis); clearTimeout(this.t0); clearTimeout(this.tt); }
+  componentDidUpdate() {
+    if (this._lastD !== this.state.d) { this._lastD = this.state.d; this.applyTheme(); }
+    if (this._lastTab !== this.state.tab) { this._lastTab = this.state.tab; if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0; }
+  }
+
+  fresh() {
+    return { v: 1, onboarded: false, profile: { lang: 'en', theme: 'light', accent: 'sage', confidence: 5, uncomfortable: [], goals: [], envs: ['gym', 'cowork', 'cafe', 'padel', 'friends'], values: [], perDay: 5, startLevel: 1,
+      reminders: { morning: { on: true, time: '08:00' }, challenges: { on: false, time: '12:30' }, evening: { on: true, time: '21:30' }, weekly: { on: true, time: '18:00' } } },
+      startDate: null, dayOffset: 0, levels: [1, 1, 1, 1, 1], adapt: { streak: [0, 0, 0, 0, 0], struggle: [0, 0, 0, 0, 0], hard: 0 }, days: {}, journal: {}, coachLog: [], read: {} };
+  }
+  applyTheme() {
+    const vars = { bg: '#f5ead8', sf: '#fbf4e8', sf2: '#ebddc5', tx: '#201e1d', mu: '#645c50', ln: 'rgba(32,30,29,.10)', outer: '#e3d3b8',
+      ac: '#56633f', acT: '#ffffff', acS: 'rgba(114,129,87,.18)', deco2: 'rgba(196,140,92,.22)' };
+    const r = document.documentElement.style;
+    Object.keys(vars).forEach(k => r.setProperty('--' + k, vars[k]));
+    r.colorScheme = 'light';
+  }
+
+  tk(dt) { const x = dt || new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+  parse(k) { const a = k.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+  addDays(k, n) { const x = this.parse(k); x.setDate(x.getDate() + n); return this.tk(x); }
+  dayNum(d, k) { if (!d.startDate) return 1; const n = Math.round((this.parse(k) - this.parse(d.startDate)) / 864e5) + 1 + (d.dayOffset || 0); return Math.max(1, Math.min(180, n)); }
+  hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  save(d) { d.updatedAt = Date.now(); this.setState({ d }); try { localStorage.setItem('sf.v2', JSON.stringify(d)); } catch (e) {} this.cloudSave(d); }
+  async cloudInit() {
+    try {
+      const c = window.claude; if (!c || !c.use) return;
+      const db = await c.use('db'), u = await c.use('user'); if (!db || !u) return;
+      const id = await u.id(); if (!id) return;
+      this.cdoc = db.doc('data/users/' + id + '/state');
+      const snap = await this.cdoc.get();
+      const ld = this.state.d;
+      if (snap.exists) {
+        const v = snap.data(); let rd = null; try { rd = JSON.parse(v.json); } catch (e) {}
+        if (rd && rd.profile && (!ld || !ld.onboarded || (rd.updatedAt || 0) > (ld.updatedAt || 0))) {
+          rd.profile.lang = 'en'; rd.profile.theme = 'light';
+          this.cloudReady = true; this.pend = null;
+          this.setState({ d: rd }, () => { try { localStorage.setItem('sf.v2', JSON.stringify(rd)); } catch (e) {} this.ensureToday(); });
+          return;
+        }
+      } else if (snap.metadata && snap.metadata.fromCache) { return; }
+      this.cloudReady = true;
+      const cur = this.pend || (ld && ld.onboarded ? ld : null);
+      if (cur) this.cloudSave(cur);
+    } catch (e) {}
+  }
+  cloudSave(d) {
+    this.pend = d; if (!this.cdoc || !this.cloudReady) return;
+    clearTimeout(this.ct);
+    this.ct = setTimeout(() => { const x = this.pend; if (!x) return; this.pend = null; this.cdoc.set({ json: JSON.stringify(x), updatedAt: x.updatedAt || Date.now() }).catch(() => { this.pend = this.pend || x; }); }, 800);
+  }
+  upd(fn) { const d = JSON.parse(JSON.stringify(this.state.d)); fn(d); this.save(d); return d; }
+  toast(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: null }), 2000); }
+  T() { return window.SF.STR[this.state.d.profile.lang === 'en' ? 'en' : 'fr']; }
+
+  ensureToday() { const d = this.state.d, k = this.tk(); if (d && d.onboarded && (!d.days[k] || !d.days[k].missions || (d.days[k].mv !== 3 && !d.days[k].missions.some(m => m.status !== 'open')))) this.upd(x => { if (!x.days[k]) this.genDay(x, k); this.genMissions(x, k); }); }
+  genMissions(d, k) {
+    const M = window.SF_MISSIONS || [], dn = this.dayNum(d, k), r = this.rng(this.hash('m' + k)), seen = [];
+    for (let i = 1; i <= 4; i++) { const x = d.days[this.addDays(k, -i)]; if (x && x.missions) x.missions.forEach(m => seen.push(m.mid)); }
+    if (d.mp && d.mp.assessed) this.checkLevelUp(d, k);
+    const cur = d.mp ? d.mp.level : this.prog(dn).month, pv = Math.max(1, cur - 1), nx = Math.min(6, cur + 1);
+    const ls = d.mp ? this.levelStats(d, this.addDays(k, -1)) : { days: this.prog(dn).dm, struggling: false };
+    const wk = Math.min(4, Math.ceil(ls.days / 7.5));
+    const lv = ls.struggling || wk === 1 ? [pv, pv, cur, cur, cur] : wk === 4 ? [pv, cur, cur, cur, nx] : [pv, cur, cur, cur, cur], used = [];
+    d.days[k].mv = 3;
+    d.days[k].missions = lv.map(l => { const m = this.pickMission(l, used.concat(seen), used, r); used.push(m.id); return { mid: m.id, status: 'open', rating: null }; });
+  }
+  levelFromAnswers(ans) { const tot = ans.reduce((a, v) => a + (v || 0), 0); return tot <= 4 ? 1 : tot <= 8 ? 2 : tot <= 12 ? 3 : tot <= 16 ? 4 : tot <= 20 ? 5 : 6; }
+  finishAssess(lv, ans) {
+    const k = this.tk();
+    this.upd(d => {
+      if (!d.onboarded) { d.onboarded = true; d.startDate = k; d.dayOffset = 0; d.levels = [1, 1, 1, 1, 1]; d.days = {}; this.genDay(d, k); }
+      d.mp = { level: lv, since: k, assessed: true, answers: ans, levelUp: null };
+      if (!d.days[k]) this.genDay(d, k);
+      const ms = d.days[k].missions; if (!ms || !ms.some(m => m.status !== 'open')) this.genMissions(d, k);
+    });
+    this.setState({ as: null, asAns: [], asPick: null, tab: 'today', focus: null, cheer: null, settings: false });
+  }
+  levelStats(d, k) {
+    const mp = d.mp || { level: 1, since: k }, r = [];
+    Object.keys(d.days).forEach(dk => { if (dk >= mp.since && dk <= k && d.days[dk].missions) d.days[dk].missions.forEach(m => { const mm = window.SF_MISSIONS[m.mid]; if (m.status === 'done' && m.rating && mm && mm.lvl === mp.level) r.push(m.rating); }); });
+    const days = Math.round((this.parse(k) - this.parse(mp.since)) / 864e5) + 1, strong = r.filter(x => x >= 4).length;
+    const avg = r.length ? r.reduce((a, x) => a + x, 0) / r.length : 0;
+    return { days, n: r.length, strong, avg, struggling: r.length >= 8 && avg <= 2.2 };
+  }
+  checkLevelUp(d, k) {
+    if (!d.mp || d.mp.level >= 6) return;
+    const s = this.levelStats(d, this.addDays(k, -1));
+    if ((s.strong >= 10 && s.days >= 7) || s.days > 30) { d.mp.level += 1; d.mp.since = k; d.mp.levelUp = d.mp.level; }
+  }
+  prog(dn) { const month = Math.min(6, Math.ceil(dn / 30)), dm = (dn - 1) % 30 + 1, week = Math.min(4, Math.ceil(dm / 7.5)); return { month, week, dm }; }
+  pickMission(l, ex, used, r) {
+    const M = window.SF_MISSIONS; let pool = M.filter(m => m.lvl === l && ex.indexOf(m.id) < 0);
+    if (!pool.length) pool = M.filter(m => m.lvl === l && used.indexOf(m.id) < 0);
+    if (!pool.length) pool = M.filter(m => used.indexOf(m.id) < 0);
+    return pool[Math.floor(r() * pool.length)];
+  }
+  recent(d, k) { const out = []; for (let i = 1; i <= 6; i++) { const x = d.days[this.addDays(k, -i)]; if (x) x.list.forEach(it => out.push(it.cid)); } return out; }
+  pickFor(d, cat, lvl, ex, r) {
+    const L = window.SF.CH, envs = d.profile.envs;
+    const ok = c => c.cat === cat && (!c.env || envs.indexOf(c.env) >= 0) && ex.indexOf(c.id) < 0;
+    let pool = L.filter(c => ok(c) && c.lvl <= lvl && c.lvl >= lvl - 1);
+    if (!pool.length) pool = L.filter(c => ok(c) && c.lvl <= lvl + 1);
+    if (!pool.length) pool = L.filter(c => c.cat === cat && ex.indexOf(c.id) < 0);
+    if (!pool.length) pool = L.filter(c => c.cat === cat);
+    const spec = pool.filter(c => c.env);
+    if (spec.length && r() < 0.5) pool = spec;
+    return pool[Math.floor(r() * pool.length)];
+  }
+  genDay(d, k) {
+    const dn = this.dayNum(d, k), ph = Math.min(6, Math.ceil(dn / 30));
+    const cats = d.profile.perDay === 3 ? (dn % 2 ? [0, 2, 4] : [1, 3, 4]) : [0, 1, 2, 3, 4];
+    const r = this.rng(this.hash(k)), ex = this.recent(d, k);
+    d.days[k] = { list: cats.map(c => { const ch = this.pickFor(d, c, Math.min(d.levels[c], ph + 1), ex, r); ex.push(ch.id); return { cid: ch.id, cat: c, status: 'open' }; }), confidence: null, rest: false };
+  }
+  replace(i) {
+    const k = this.tk();
+    this.upd(d => { const day = d.days[k], it = day.list[i], c = window.SF.CH[it.cid];
+      const ex = day.list.map(x => x.cid).concat(this.recent(d, k));
+      const ch = this.pickFor(d, it.cat, c.lvl, ex, Math.random); it.cid = ch.id; });
+    this.toast(this.T().toastReplaced);
+  }
+  easierPick(d, it, exIds) {
+    const S = window.SF, c = S.CH[it.cid]; if (c.lvl <= 1) return null;
+    const envs = d.profile.envs;
+    const pool = S.CH.filter(x => x.cat === it.cat && x.lvl < c.lvl && (!x.env || envs.indexOf(x.env) >= 0) && exIds.indexOf(x.id) < 0);
+    if (!pool.length) return null;
+    const top = Math.max.apply(null, pool.map(x => x.lvl)); const best = pool.filter(x => x.lvl === top);
+    return best[Math.floor(Math.random() * best.length)];
+  }
+  easier(i) {
+    const k = this.tk(), d0 = this.state.d, it0 = d0.days[k].list[i];
+    const ch = this.easierPick(d0, it0, d0.days[k].list.map(x => x.cid));
+    if (!ch) { this.toast(this.T().toastEasiest); return; }
+    this.upd(d => { d.days[k].list[i].cid = ch.id; });
+    this.toast(this.T().toastEasier);
+  }
+  setSh(p) { this.setState(s => ({ sheet: Object.assign({}, s.sheet, p) })); }
+  openSheet(i) {
+    const it = this.state.d.days[this.tk()].list[i];
+    if (it.status !== 'open' && it.after) {
+      const b = it.before || {};
+      this.setState({ sheet: { i, step: 'after', prep: it.before != null, appr: b.appr != null ? b.appr : 5, fear: b.fear || '', intent: b.intent || '', tried: it.after.tried, feeling: it.after.feeling, actual: it.after.actual != null ? it.after.actual : 5, happened: it.after.happened || '', learned: it.after.learned || '', values: it.after.values || 'yes' } });
+    } else this.setState({ sheet: { i, step: 'before', prep: false, appr: 5, fear: '', intent: '', tried: 'yes', feeling: null, actual: 5, happened: '', learned: '', values: 'yes' } });
+  }
+  adapt(d, it) {
+    const c = it.cat, a = d.adapt, fe = it.after.feeling || 3, act = it.after.actual;
+    const ph = Math.min(6, Math.ceil(this.dayNum(d, this.tk()) / 30));
+    const good = it.after.tried === 'yes' && fe >= 3 && (act == null || act <= 6);
+    const hard = it.after.tried === 'no' || fe <= 1;
+    if (good) { a.streak[c]++; a.struggle[c] = 0; a.hard = 0; if (a.streak[c] >= 3) { a.streak[c] = 0; if (d.levels[c] < Math.min(5, ph + 1)) { d.levels[c]++; return 'up'; } } }
+    else if (hard) { a.struggle[c]++; a.streak[c] = 0; a.hard++; if (a.struggle[c] >= 2) { a.struggle[c] = 0; if (d.levels[c] > 1) { d.levels[c]--; return 'down'; } } }
+    return '';
+  }
+  saveCheckin() {
+    const sh = this.state.sheet, S = window.SF, t = this.T(), L = this.state.d.profile.lang === 'en' ? 'en' : 'fr', k = this.tk();
+    let notice = '', cat = 0;
+    this.upd(d => {
+      const it = d.days[k].list[sh.i], wasOpen = it.status === 'open'; cat = it.cat;
+      it.status = sh.tried === 'yes' ? 'done' : sh.tried === 'partial' ? 'tried' : 'skipped';
+      it.before = sh.prep ? { appr: sh.appr, fear: sh.fear, intent: sh.intent } : null;
+      it.after = { tried: sh.tried, feeling: sh.feeling, actual: sh.tried === 'no' ? null : sh.actual, happened: sh.happened, learned: sh.learned, values: sh.values };
+      if (wasOpen) notice = this.adapt(d, it);
+    });
+    const msg = sh.tried === 'yes' ? t.msgYes : sh.tried === 'partial' ? t.msgPartial : t.msgNo;
+    let cmp = '';
+    if (sh.prep && sh.tried !== 'no') cmp = (sh.actual < sh.appr ? t.cmpLower : t.cmpHigher).replace('{a}', sh.appr).replace('{b}', sh.actual);
+    const nt = notice === 'up' ? t.lvlUp : notice === 'down' ? t.lvlDown : '';
+    this.setSh({ step: 'saved', msg, cmp, notice: nt.replace('{c}', S.CATS[cat][L]) });
+  }
+
+  stats(d, P) {
+    const S = window.SF, today = this.tk(), keys = [];
+    for (let i = P - 1; i >= 0; i--) keys.push(this.addDays(today, -i));
+    const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+    let practiced = 0, tried = 0, done = 0, init = 0; const E = [], A = [], C = [], rat = [[], [], [], []], env = {};
+    keys.forEach(k => {
+      const day = d.days[k], j = d.journal[k]; let act = false; const e = [], a = [];
+      if (day) {
+        day.list.forEach(it => {
+          if (it.status !== 'open') act = true;
+          if (it.status === 'done' || it.status === 'tried') { tried++; const c = S.CH[it.cid]; if (c.env && it.after && it.after.feeling) (env[c.env] = env[c.env] || []).push(it.after.feeling); }
+          if (it.status === 'done') { done++; if (it.cat === 3) init++; }
+          if (it.before && it.before.appr != null) e.push(it.before.appr);
+          if (it.after && it.after.actual != null) a.push(it.after.actual);
+        });
+        if (day.confidence != null) act = true;
+      }
+      if (j) { if (j.mood != null || j.free || Object.keys(j.answers || {}).some(q => j.answers[q])) act = true; (j.sliders || []).forEach((v, ix) => { if (v != null) rat[ix].push(v); }); }
+      if (act) practiced++;
+      E.push(e.length ? avg(e) : null); A.push(a.length ? avg(a) : null); C.push(day && day.confidence != null ? day.confidence : null);
+    });
+    const nb = P <= 7 ? 7 : P <= 30 ? 10 : P <= 90 ? 13 : 12, size = Math.ceil(P / nb);
+    const bucket = arr => { const out = []; for (let i = 0; i < arr.length; i += size) { const s = arr.slice(i, i + size).filter(v => v != null); out.push(s.length ? avg(s) : null); } return out; };
+    const all = arr => { const s = arr.filter(v => v != null); return s.length ? avg(s) : null; };
+    return { practiced, tried, done, init, E: bucket(E), A: bucket(A), C: bucket(C), eAll: all(E), aAll: all(A), cAll: all(C), rat: rat.map(r => r.length ? avg(r) : null),
+      env: Object.keys(env).map(k => ({ k, v: avg(env[k]), n: env[k].length })).sort((x, y) => y.v - x.v).slice(0, 5) };
+  }
+  badgeState(d) {
+    const S = window.SF, by = [0, 0, 0, 0, 0], envs = {}; let total = 0, high = 0;
+    Object.keys(d.days).forEach(k => d.days[k].list.forEach(it => {
+      if (it.status === 'done' || it.status === 'tried') { total++; by[it.cat]++; const c = S.CH[it.cid]; if (c.env) envs[c.env] = 1; if (it.before && it.before.appr >= 7) high++; }
+    }));
+    const dn = this.dayNum(d, this.tk()), ph = Math.ceil(dn / 30);
+    return { first: total >= 1, curious: by[2] >= 5, voice: by[3] >= 5, explorer: Object.keys(envs).length >= 4, listener: by[2] >= 15, courage: high >= 3, letgo: by[4] >= 10, connection: by[0] + by[1] >= 20, emotional: ph >= 5, freedom: dn >= 180 };
+  }
+  loadDemo() {
+    const today = this.tk(), r = this.rng(11);
+    const d = this.fresh(); d.profile = JSON.parse(JSON.stringify(this.state.d.profile)); d.onboarded = true;
+    d.startDate = this.addDays(today, -41); d.levels = [2, 2, 2, 2, 2];
+    for (let i = 41; i >= 1; i--) {
+      const k = this.addDays(today, -i); if (r() < 0.14) continue;
+      this.genDay(d, k); const day = d.days[k], prog = (41 - i) / 41;
+      day.confidence = Math.min(10, Math.round(3 + prog * 4 + r() * 2));
+      day.list.forEach(it => {
+        const x = r(); if (x > 0.86) return;
+        it.status = x < 0.62 ? 'done' : x < 0.75 ? 'tried' : 'skipped';
+        const ex = Math.round(Math.max(1, Math.min(10, 7.5 - prog * 3 + r() * 2.5 - 1))); it.before = { appr: ex, fear: '', intent: '' };
+        it.after = { tried: it.status === 'done' ? 'yes' : it.status === 'tried' ? 'partial' : 'no', feeling: it.status === 'skipped' ? 2 : Math.min(5, Math.round(3 + r() * 2)), actual: it.status === 'skipped' ? null : Math.max(0, Math.round(ex - 1.5 - r() * 2)), happened: '', learned: '', values: 'yes' };
+      });
+      if (r() < 0.7) d.journal[k] = { mood: Math.floor(2 + r() * 3), answers: {}, free: i % 6 === 0 ? (d.profile.lang === 'en' ? 'Spoke to two people at padel. Way easier than I imagined.' : "J'ai parlé à deux personnes au padel. Bien plus simple que ce que j'imaginais.") : '', weekly: '', sliders: [0, 1, 2, 3].map(() => Math.min(10, Math.round(4 + prog * 3 + r() * 2))) };
+    }
+    this.genDay(d, today);
+    this.save(d); this.setState({ settings: false, tab: 'journey', sheet: null }); this.toast(this.T().toastDemo);
+  }
+  exportData() {
+    const blob = new Blob([JSON.stringify(this.state.d, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'social-freedom-' + this.tk() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500); this.toast(this.T().toastExported);
+  }
+  onImport(e) {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || !d.profile || !d.days) throw 0; d.profile.lang = 'en'; d.profile.theme = 'light'; this.save(Object.assign(this.fresh(), d)); this.toast(this.T().toastImported); } catch (er) { this.toast(this.T().toastBadFile); } };
+    rd.readAsText(f); e.target.value = '';
+  }
+  finishOb() {
+    const k = this.tk();
+    this.upd(d => { d.onboarded = true; d.startDate = k; d.dayOffset = 0; d.levels = [0, 0, 0, 0, 0].map(() => d.profile.startLevel); d.days = {}; this.genDay(d, k); });
+    this.setState({ ob: 0, tab: 'today' });
+  }
+  shiftPhase(dir) {
+    const k = this.tk();
+    this.upd(d => {
+      const dn = this.dayNum(d, k), ph = Math.min(6, Math.ceil(dn / 30));
+      const target = dir < 0 ? (ph - 1) * 30 + 1 : Math.min(180, ph * 30 + 1);
+      d.dayOffset = (d.dayOffset || 0) + (target - dn);
+      if (d.days[k] && d.days[k].list.every(it => it.status === 'open')) this.genDay(d, k);
+    });
+    this.toast(this.T().toastPhase);
+  }
+  getJ(d, k) { return d.journal[k] || { mood: null, answers: {}, free: '', weekly: '', sliders: [null, null, null, null] }; }
+  setJ(k, fn) { this.upd(d => { if (!d.journal[k]) d.journal[k] = this.getJ(d, k); fn(d.journal[k]); }); }
+
+  renderVals() {
+    const st = this.state, S = window.SF, d = st.d, f = st.framed && this.props.showFrame !== false;
+    const shell = {
+      phoneStyle: f ? { position: 'relative', width: 390, height: 844, borderRadius: 54, overflow: 'hidden', background: 'var(--bg)', boxShadow: '0 0 0 1px var(--ln), 0 30px 80px rgba(0,0,0,.35)', flex: 'none' } : { position: 'relative', width: '100%', height: '100dvh', overflow: 'hidden', background: 'var(--bg)' },
+      outerPad: f ? '32px' : '0', topPad: f ? '64px' : 'calc(env(safe-area-inset-top) + 18px)', botPad: f ? '26px' : 'calc(env(safe-area-inset-bottom) + 8px)', framed: f
+    };
+    if (!st.ready || !S || !d) return Object.assign(shell, { showOnboarding: false, showMain: false, hasToast: false, t: {} });
+    const L = d.profile.lang === 'en' ? 'en' : 'fr', LI = L === 'fr' ? 0 : 1, t = S.STR[L], p = d.profile, tk = this.tk();
+    const chip = (label, sel, fn) => ({ label, toggle: fn, bg: sel ? 'var(--ac)' : 'transparent', fg: sel ? 'var(--acT)' : 'var(--tx)', bd: sel ? 'var(--ac)' : 'var(--ln)' });
+    const seg = (label, sel, fn) => ({ label, toggle: fn, bg: sel ? 'var(--tx)' : 'transparent', fg: sel ? 'var(--bg)' : 'var(--mu)' });
+    const setP = fn => this.upd(x => fn(x.profile));
+    const tog = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
+    const envName = k => { const e = S.ENVS.find(x => x.key === k); return e ? e[L] : ''; };
+    const o = Object.assign(shell, { t, hasToast: !!st.toast, toast: st.toast || '' });
+
+    o.langSeg = [seg('Français', L === 'fr', () => setP(x => { x.lang = 'fr'; })), seg('English', L === 'en', () => setP(x => { x.lang = 'en'; }))];
+    o.perDaySeg = [3, 5].map(v => seg(String(v), p.perDay === v, () => setP(x => { x.perDay = v; })));
+    o.reminderRows = ['morning', 'challenges', 'evening', 'weekly'].map((k, i) => { const r = p.reminders[k];
+      return { label: t.remNames[i], time: r.time, toggle: () => setP(x => { x.reminders[k].on = !x.reminders[k].on; }), swBg: r.on ? 'var(--ac)' : 'var(--sf2)', knobX: r.on ? '22px' : '2px', onTime: e => { const v = e.target.value; setP(x => { x.reminders[k].time = v; }); } }; });
+    o.envChips = S.ENVS.map(e => chip(e[L], p.envs.indexOf(e.key) >= 0, () => setP(x => tog(x.envs, e.key))));
+
+    o.showOnboarding = false;
+    const needAs = !d.mp || !d.mp.assessed;
+    o.showAssess = needAs || st.as != null; o.showMain = !o.showAssess && !!d.onboarded;
+    if (o.showAssess) {
+      const QS = window.SF_ASSESS || [], PGa = window.SF_PROGRAM || [], step = st.as == null ? 0 : st.as, ans = st.asAns;
+      o.asIntro = step === 0; o.asQ = step >= 1 && step <= QS.length; o.asResult = step > QS.length;
+      o.asCanCancel = !needAs; o.asCancel = () => this.setState({ as: null, asAns: [] });
+      o.asStart = () => this.setState({ as: 1, asAns: [] });
+      o.asBack = () => this.setState({ as: step - 1 });
+      o.asDots = QS.map((_, i) => ({ bg: i < step ? 'var(--ac)' : 'var(--sf2)' }));
+      if (o.asQ) { const q = QS[step - 1];
+        o.asNum = 'Question ' + step + ' of ' + QS.length; o.asQText = q.q;
+        o.asOpts = q.a.map((label, v) => { const on = ans[step - 1] === v; return { label, bd: on ? 'var(--ac)' : 'var(--ln)', bg: on ? 'var(--acS)' : 'var(--sf)', dot: on ? 'var(--ac)' : 'var(--mu)', fill: on ? 'var(--ac)' : 'transparent',
+          pick: () => { const a2 = ans.slice(); a2[step - 1] = v; this.setState({ asAns: a2, as: step + 1, asPick: null }); } }; }); }
+      if (o.asResult) {
+        const auto = this.levelFromAnswers(ans), lv = st.asPick || auto, P = PGa[lv - 1];
+        o.asLevelName = 'Level ' + lv + ' · ' + P.name; o.asLevelGoal = P.goal;
+        o.asLevels = PGa.map((x, i) => { const on = i + 1 === lv; return { num: String(i + 1), aria: 'Level ' + (i + 1) + ', ' + x.name + (i + 1 === auto ? ' (suggested)' : ''), pick: () => this.setState({ asPick: i + 1 }),
+          bd: on ? 'var(--ac)' : 'var(--ln)', bg: on ? 'var(--ac)' : 'transparent', fg: on ? 'var(--acT)' : 'var(--tx)' }; });
+        const AR = window.SF_ASSESS_AREAS || [];
+        const strong = AR.filter((_, i) => ans[i] >= 2), weak = AR.filter((_, i) => ans[i] <= 1);
+        o.asStrong = strong.length ? strong.join(', ') : 'Everyone starts somewhere. You will have plenty here soon.';
+        o.asWeak = weak.length ? weak.join(', ') : 'Refining what already works and raising the stakes.';
+        o.asFinish = () => this.finishAssess(lv, ans);
+      }
+      return o;
+    }
+    if (!d.onboarded) {
+      const n = st.ob;
+      Object.assign(o, { obIsWelcome: n === 0, obNotWelcome: n > 0, obTitle: t.obT[n], obSub: t.obS[n], obS1: n === 1, obIsChips: n >= 2 && n <= 5, obS6: n === 6, obS7: n === 7, obS8: n === 8,
+        obDots: [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ bg: i <= n ? 'var(--ac)' : 'var(--sf2)' })),
+        obBack: () => this.setState({ ob: Math.max(0, n - 1) }), obNext: n === 8 ? () => this.finishOb() : () => this.setState({ ob: n + 1 }),
+        obNextLabel: n === 0 ? t.begin : n === 8 ? t.startJourney : t.next,
+        obConf: p.confidence, onObConf: e => { const v = +e.target.value; setP(x => { x.confidence = v; }); },
+        obQuote: S.INTENT[0][LI] });
+      const idxChips = (list, field) => list.map((u, i) => chip(u[LI], p[field].indexOf(i) >= 0, () => setP(x => tog(x[field], i))));
+      o.obChips = n === 2 ? idxChips(S.UNCOMF, 'uncomfortable') : n === 3 ? idxChips(S.GOALS, 'goals') : n === 4 ? o.envChips : n === 5 ? idxChips(S.VALUES, 'values') : [];
+      o.obDiff = [1, 2, 3].map(l => { const ex = S.CH.find(c => c.cat === 0 && c.lvl === l && !c.env) || S.CH.find(c => c.cat === 0 && c.lvl === l);
+        return { num: String(l), name: S.LEVELS[l - 1][L], desc: ex[L], toggle: () => setP(x => { x.startLevel = l; }), bd: p.startLevel === l ? 'var(--ac)' : 'var(--ln)', bg: p.startLevel === l ? 'var(--acS)' : 'transparent' }; });
+      o.obSummary = [p.perDay + ' ' + t.sumReady[0], p.envs.length + ' ' + t.sumReady[1], t.sumReady[2] + ' ' + S.LEVELS[p.startLevel - 1][L], t.phaseWord + ' 1 — ' + S.PHASES[0].name].map(x => ({ text: x }));
+      return o;
+    }
+
+    const dn = this.dayNum(d, tk), ph = Math.min(6, Math.ceil(dn / 30)), day = d.days[tk];
+    const tab = st.tab;
+    Object.assign(o, { isToday: tab === 'today', isJourney: tab === 'journey', isJournal: tab === 'journal', isLearn: tab === 'learn', isCoach: tab === 'coach' });
+    o.tabC = {}; o.go = {};
+    ['today', 'journey', 'journal', 'learn', 'coach'].forEach(k => { o.tabC[k] = tab === k ? 'var(--tx)' : 'var(--mu)'; o.go[k] = () => this.setState({ tab: k, jDate: k === 'journal' ? null : st.jDate }); });
+    o.openSettings = () => this.setState({ settings: true, confirmDel: false });
+    o.phaseLabel = t.phaseWord + ' ' + ph + ' — ' + S.PHASES[ph - 1].name;
+
+    // Today
+    const now = new Date();
+    o.todayDate = now.toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    o.greeting = t.greet[now.getHours() < 12 ? 0 : now.getHours() < 18 ? 1 : 2];
+    o.dayLabel = t.dayWord + ' ' + dn + ' / 180'; o.dayPct = (dn / 180 * 100).toFixed(1) + '%';
+    o.intention = S.INTENT[(dn - 1) % S.INTENT.length][LI];
+    const conf = day && day.confidence != null ? day.confidence : null;
+    o.confVal = conf != null ? String(conf) : '–'; o.confNum = conf != null ? conf : 5;
+    o.onConf = e => { const v = +e.target.value; this.upd(x => { if (x.days[tk]) x.days[tk].confidence = v; }); };
+    o.isRest = !!(day && day.rest); o.notRest = !o.isRest;
+    o.takeRest = () => this.upd(x => { x.days[tk].rest = true; x.adapt.hard = 0; });
+    o.resume = () => this.upd(x => { x.days[tk].rest = false; });
+    o.showConsol = d.adapt.hard >= 3 && !o.isRest;
+    o.consolRest = o.takeRest;
+    o.consolDismiss = () => this.upd(x => { x.adapt.hard = 0; });
+    o.consolEasy = () => this.upd(x => { const dy = x.days[tk]; dy.list.forEach(it => { if (it.status !== 'open') return; const ch = this.easierPick(x, it, dy.list.map(y => y.cid)); if (ch) it.cid = ch.id; }); x.adapt.hard = 0; x.levels = x.levels.map(l => Math.max(1, l - 1)); });
+    const list = day ? day.list : [];
+    o.todayList = list.map((it, i) => { const c = S.CH[it.cid], closed = it.status !== 'open';
+      const fl = it.after && it.after.feeling ? ' · ' + t.feelings[it.after.feeling - 1] : '';
+      return { num: String(i + 1), catLabel: S.CATS[it.cat][L], text: c[L], hasEnv: !!c.env, envLabel: envName(c.env), levelName: S.LEVELS[c.lvl - 1][L],
+        dots: [1, 2, 3, 4, 5].map(n => ({ bg: n <= c.lvl ? 'var(--ac)' : 'var(--sf2)' })), isOpen: !closed, isClosed: closed, op: it.status === 'skipped' ? '0.72' : '1',
+        statusLabel: (it.status === 'done' ? t.stDone : it.status === 'tried' ? t.stTried : t.stSkipped) + fl, markBg: it.status === 'skipped' ? 'var(--mu)' : 'var(--ac)',
+        start: () => this.openSheet(i), replace: () => this.replace(i), easier: () => this.easier(i) }; });
+    o.doneCount = String(list.filter(it => it.status !== 'open').length); o.totalCount = String(list.length);
+    o.progSegs = list.map(it => ({ bg: it.status === 'done' || it.status === 'tried' ? 'var(--ac)' : it.status === 'skipped' ? 'var(--mu)' : 'var(--sf2)' }));
+
+    // Today: missions, one at a time
+    const MS = window.SF_MISSIONS || [], ms = day && day.missions ? day.missions : [];
+    const PG = window.SF_PROGRAM || [], LV = PG.map(x => x.name), RL = ['Froze', 'Shaky', 'Okay', 'Smooth', 'Nailed it'];
+    const mp = d.mp || { level: 1, since: tk }, LS = this.levelStats(d, tk), pm = PG[mp.level - 1] || { name: '', weeks: [] };
+    const wkN = Math.min(4, Math.ceil(LS.days / 7.5));
+    o.dayPill = 'Day ' + dn + ' / 180';
+    o.progLine = 'Level ' + mp.level + ' · ' + pm.name;
+    o.weekLine = 'Week ' + wkN + ' focus: ' + (pm.weeks[wkN - 1] || '');
+    if (mp.level >= 6) { o.lvlProg = 'Top level'; o.lvlPct = '100%'; }
+    else { const need = 10, got = Math.min(need, LS.strong); o.lvlProg = got + '/' + need + ' strong reps to level ' + (mp.level + 1); o.lvlPct = (got / need * 100) + '%'; }
+    o.showLevelUp = !!mp.levelUp;
+    if (mp.levelUp) { const np = PG[mp.levelUp - 1]; o.levelUpTitle = 'Level ' + mp.levelUp + ' · ' + np.name; o.levelUpBody = np.goal; }
+    o.levelUpOk = () => this.upd(x => { x.mp.levelUp = null; });
+    o.setLevel = 'Level ' + mp.level + ' · ' + pm.name;
+    o.retakeAssess = () => this.setState({ settings: false, as: 0, asAns: [], asPick: null });
+    const CO = window.SF_COACH || { obstacles: [], success: [] };
+    const adviceFor = (rating, ob, lvl) => { if (!rating) return null;
+      if (rating >= 4) { const a = CO.success[(lvl || 1) - 1] || CO.success[0]; return { head: 'How to push it next time', items: [{ lens: 'Technique', text: a.tech }, { lens: 'Mindset', text: a.mind }, { lens: 'Philosophy', text: a.philo }] }; }
+      const a = CO.obstacles.find(x => x.key === ob); if (!a) return null;
+      return { head: 'For next time · ' + a.label, items: [{ lens: 'Mindset', text: a.mind }, { lens: 'Technique', text: a.tech }, { lens: 'Philosophy', text: a.philo }] }; };
+    o.todayShort = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const mFirst = ms.findIndex(x => x.status === 'open');
+    const mfi = st.focus != null && ms[st.focus] ? st.focus : mFirst;
+    const cheer = st.cheer;
+    o.showCheer = !!cheer; o.showMission = !cheer && mfi >= 0; o.showDayDone = !cheer && mfi < 0 && ms.length > 0;
+    const doneN = ms.filter(x => x.status === 'done').length;
+    o.doneCount = String(ms.filter(x => x.status !== 'open').length); o.totalCount = String(ms.length);
+    o.circles = ms.map((x, i) => { const cur = i === mfi && !cheer, closed = x.status !== 'open', sk = x.status === 'skipped';
+      return { pick: () => this.setState({ focus: i, cheer: null }), label: cur || !closed ? String(i + 1) : sk ? '–' : '✓', cur: cur ? 'step' : 'false',
+        aria: 'Mission ' + (i + 1) + (x.status === 'done' ? ', done, scored ' + x.rating : sk ? ', skipped' : ''),
+        size: cur ? '52px' : '44px', fs: cur ? '20px' : '17px', bd: cur ? '3px solid var(--ac)' : '0',
+        bg: cur ? 'var(--bg)' : closed ? (sk ? 'var(--sf2)' : 'var(--ac)') : 'var(--sf2)', fg: cur ? 'var(--ac)' : closed ? (sk ? 'var(--mu)' : 'var(--acT)') : 'var(--mu)' }; });
+    const setM = (i, fn) => this.upd(x => { fn(x.days[tk].missions[i]); });
+    if (mfi >= 0) {
+      const it = ms[mfi], mm = MS[it.mid] || MS[0];
+      o.m = { title: mm.title, say: mm.say, tip: mm.tip, where: mm.where, lvlName: LV[mm.lvl - 1] };
+      o.mHead = 'Mission ' + (mfi + 1) + ' of ' + ms.length + (it.status === 'done' ? ' · done' : it.status === 'skipped' ? ' · skipped' : '');
+      const rt = it.rating;
+      o.rateLabel = rt ? RL[rt - 1] : '';
+      o.rateBtns = [1, 2, 3, 4, 5].map(n => ({ num: String(n), on: rt === n ? 'true' : 'false', aria: n + ', ' + RL[n - 1], pick: () => setM(mfi, x => { x.rating = n; if (n >= 4) x.ob = null; }),
+        bg: rt === n ? 'var(--ac)' : 'transparent', fg: rt === n ? 'var(--acT)' : 'var(--tx)', bd: rt === n ? 'var(--ac)' : 'var(--ln)' }));
+      o.doneOp = rt ? '1' : '0.45';
+      const db = it.status === 'done' ? adviceFor(rt, it.ob, mm.lvl) : null;
+      o.hasDebrief = !!db; o.deb = db || { items: [] };
+      o.doneText = it.status === 'done' ? 'Update score' : 'Mission done';
+      o.doneMission = () => { if (!rt) { this.toast('Give yourself a score first'); return; }
+        const wasDone = it.status === 'done'; setM(mfi, x => { x.status = 'done'; });
+        if (wasDone) { this.setState({ focus: null }); this.toast('Score updated'); return; }
+        this.setState({ focus: null, cheer: { i: mfi, r: rt } }); };
+      o.swapMission = () => this.upd(x => { const L2 = x.days[tk].missions, cur = MS[L2[mfi].mid]; const nm = this.pickMission(cur.lvl, L2.map(y => y.mid), L2.map(y => y.mid), Math.random); L2[mfi] = { mid: nm.id, status: 'open', rating: null }; });
+      o.skipMission = () => { setM(mfi, x => { x.status = 'skipped'; x.rating = null; }); this.setState({ focus: null }); this.toast('No stress. On to the next one.'); };
+    } else { o.m = {}; o.rateBtns = []; }
+    if (cheer) {
+      const left = ms.filter(x => x.status === 'open').length;
+      const T1 = ['That took guts.', 'Look at you go.', 'Rep banked.', 'Fear lost that round.', "That's how it's done."];
+      const T2 = ["Most guys never even try. You did. The score matters less than the move.", "Every approach makes the next one lighter. Keep the momentum.", "Whatever happened, you showed up. That's the whole game.", "Confidence isn't a feeling you wait for. You just built some."];
+      const h = this.hash(tk + cheer.i);
+      o.cheerKicker = 'Mission ' + (cheer.i + 1) + ' · ' + RL[cheer.r - 1];
+      o.cheerTitle = cheer.r >= 4 ? T1[h % T1.length] : cheer.r <= 2 ? 'You went. That counts.' : T1[h % T1.length];
+      o.cheerBody = cheer.r <= 2 ? "Shaky reps are still reps. Tomorrow's version of you will find this one easier." : T2[h % T2.length];
+      o.cheerBtn = left ? 'Next mission' : 'See my day';
+      o.cheerNext = () => this.setState({ cheer: null, focus: null });
+      const cm = ms[cheer.i] || {}, cmm = MS[cm.mid] || { lvl: 1 };
+      o.askObstacle = cheer.r <= 3 && !cm.ob;
+      o.obChips = CO.obstacles.map(x => ({ label: x.label, pick: () => setM(cheer.i, y => { y.ob = x.key; }) }));
+      const ca = adviceFor(cheer.r, cm.ob, cmm.lvl);
+      o.hasCheerAdvice = !!ca; o.cadv = ca || { items: [] };
+    }
+    const rated = ms.filter(x => x.status === 'done' && x.rating);
+    o.dayDoneCount = doneN + ' / ' + ms.length;
+    o.dayDoneAvg = rated.length ? (rated.reduce((a, x) => a + x.rating, 0) / rated.length).toFixed(1) : '–';
+    o.dayDoneTitle = doneN >= 4 ? 'Big day. Proud of you.' : doneN >= 2 ? 'Solid day of reps.' : 'You showed up. That counts.';
+    o.dayDoneBody = 'Five new missions land tomorrow morning. Tonight, jot down what surprised you.';
+
+    // Sheet
+    o.sheetOpen = !!(st.sheet && day && list[st.sheet.i]);
+    o.closeSheet = () => this.setState({ sheet: null });
+    if (o.sheetOpen) {
+      const sh = st.sheet, it = list[sh.i], c = S.CH[it.cid], tip = L === 'fr' ? c.tipFr : c.tipEn;
+      const tv = ['yes', 'partial', 'no'], vv = ['yes', 'unsure', 'no'];
+      const txt = key => e => { const v = e.target.value; this.setSh({ [key]: v }); };
+      o.sh = { cat: S.CATS[it.cat][L], level: S.LEVELS[c.lvl - 1][L], text: c[L], tip, hasTip: !!tip,
+        isBefore: sh.step === 'before', isDo: sh.step === 'do', isAfter: sh.step === 'after', isSaved: sh.step === 'saved',
+        appr: sh.appr, apprStr: String(sh.appr), onAppr: e => this.setSh({ appr: +e.target.value }), fear: sh.fear, onFear: txt('fear'), intent: sh.intent, onIntent: txt('intent'),
+        ready: () => this.setSh({ step: 'do', prep: true }), skipPrep: () => this.setSh({ step: 'do', prep: false }),
+        didIt: () => this.setSh({ step: 'after', tried: 'yes', actual: sh.prep ? sh.appr : 5 }), couldnt: () => this.setSh({ step: 'after', tried: 'no' }), easier: () => this.easier(sh.i),
+        triedSeg: t.triedOpts.map((l, ix) => seg(l, sh.tried === tv[ix], () => this.setSh({ tried: tv[ix] }))),
+        notNo: sh.tried !== 'no', feelChips: t.feelings.map((l, ix) => chip(l, sh.feeling === ix + 1, () => this.setSh({ feeling: ix + 1 }))),
+        actual: sh.actual, actualStr: String(sh.actual), onActual: e => this.setSh({ actual: +e.target.value }), expectedStr: sh.prep ? t.expected + ' ' + sh.appr + '/10 ·' : '',
+        happened: sh.happened, onHappened: txt('happened'), learned: sh.learned, onLearned: txt('learned'),
+        valuesSeg: t.valuesOpts.map((l, ix) => seg(l, sh.values === vv[ix], () => this.setSh({ values: vv[ix] }))),
+        save: () => this.saveCheckin(), msg: sh.msg || '', cmp: sh.cmp || '', hasCmp: !!sh.cmp, notice: sh.notice || '', hasNotice: !!sh.notice };
+    }
+
+    // Journey
+    if (tab === 'journey') {
+      const P = st.period, s = this.stats(d, P), f1 = v => v == null ? '–' : (Math.round(v * 10) / 10).toString();
+      o.periodSeg = [7, 30, 90, 180].map(v => seg(v + (L === 'fr' ? ' j' : ' d'), P === v, () => this.setState({ period: v })));
+      o.phaseSegs = [1, 2, 3, 4, 5, 6].map(n => ({ w: n < ph ? '100%' : n > ph ? '0%' : (((dn - (n - 1) * 30) / 30) * 100).toFixed(0) + '%' }));
+      o.phaseGoals = S.PHASES[ph - 1][L].map(x => ({ text: x }));
+      o.statTiles = [[s.practiced, t.daysPracticed], [s.tried, t.tried], [s.done, t.completed], [s.init, t.initiatives]].map(x => ({ value: String(x[0]), label: x[1] }));
+      const h = (v, max) => v == null ? '2px' : Math.max(3, v / 10 * max) + 'px';
+      o.apprBars = s.E.map((e, i) => ({ e: h(e, 104), a: h(s.A[i], 104) }));
+      o.apprSummary = s.eAll == null ? t.noData : (t.expectedL + ' ' + f1(s.eAll) + '/10 · ' + t.actualL + ' ' + f1(s.aAll) + '/10');
+      o.confBars = s.C.map(v => ({ h: h(v, 76), bg: v == null ? 'var(--sf2)' : 'var(--ac)' }));
+      o.confAvg = s.cAll == null ? '–' : f1(s.cAll);
+      o.ratingRows = t.sliders.map((l, i) => ({ label: l, val: s.rat[i] == null ? '–' : f1(s.rat[i]), w: s.rat[i] == null ? '0%' : (s.rat[i] * 10) + '%' }));
+      o.envRows = s.env.map(e => ({ label: envName(e.k), w: (e.v / 5 * 100) + '%', n: '×' + e.n })); o.envEmpty = !s.env.length;
+      const bs = this.badgeState(d);
+      o.badges = S.BADGES.map(b => { const on = bs[b.key]; return { name: b[L], desc: L === 'fr' ? b.dfr : b.den, op: on ? '1' : '0.5', ring: on ? 'var(--ac)' : 'var(--mu)', fill: on ? 'var(--acS)' : 'transparent', core: on ? 'var(--ac)' : 'var(--sf2)' }; });
+      o.badgeCount = S.BADGES.filter(b => bs[b.key]).length + ' / ' + S.BADGES.length;
+    }
+
+    // Journal
+    if (tab === 'journal') {
+      const jk = st.jDate || tk, j = this.getJ(d, jk);
+      o.jDateLabel = jk === tk ? t.today : this.parse(jk).toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      o.jPrev = () => this.setState({ jDate: this.addDays(jk, -1) });
+      o.jNext = () => { if (jk < tk) this.setState({ jDate: this.addDays(jk, 1) }); }; o.jNextOp = jk < tk ? '1' : '0.3';
+      o.moodChips = t.moods.map((m, i) => chip(m, j.mood === i, () => this.setJ(jk, x => { x.mood = x.mood === i ? null : i; })));
+      o.jSliders = t.sliders.map((l, i) => ({ label: l, val: j.sliders[i] != null ? j.sliders[i] : 5, str: j.sliders[i] != null ? String(j.sliders[i]) : '–', onChange: e => { const v = +e.target.value; this.setJ(jk, x => { x.sliders[i] = v; }); } }));
+      o.jQuestions = t.journalQs.map((q, i) => ({ n: String(i + 1).padStart(2, '0'), q, val: j.answers['q' + i] || '', onChange: e => { const v = e.target.value; this.setJ(jk, x => { x.answers['q' + i] = v; }); } }));
+      o.jWeekly = j.weekly || ''; o.onJWeekly = e => { const v = e.target.value; this.setJ(jk, x => { x.weekly = v; }); };
+      o.jFree = j.free || ''; o.onJFree = e => { const v = e.target.value; this.setJ(jk, x => { x.free = v; }); };
+      const hist = Object.keys(d.journal).filter(k => k !== jk).sort().reverse().slice(0, 8);
+      o.jHistory = hist.map(k => { const e = d.journal[k], firstA = Object.keys(e.answers || {}).map(q => e.answers[q]).find(Boolean);
+        return { date: this.parse(k).toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), snippet: e.free || firstA || (e.mood != null ? t.moods[e.mood] : '—'), open: () => this.setState({ jDate: k }) }; });
+      o.hasJHistory = hist.length > 0;
+    }
+
+    // Learn
+    const tagOf = l => ({ tag: l.tag === 'e' ? t.tagEvidence : t.tagSelf, tagBg: l.tag === 'e' ? 'var(--acS)' : 'var(--sf2)', tagFg: l.tag === 'e' ? 'var(--ac)' : 'var(--mu)', min: l.min + ' ' + t.min });
+    o.lessons = S.LESSONS.map((l, i) => Object.assign(tagOf(l), { title: l[L].t, sum: l[L].sum, readLbl: d.read[i] ? '✓ ' + t.read : '', open: () => this.setState({ lesson: i }) }));
+    o.lessonOpen = st.lesson != null; o.closeLesson = () => this.setState({ lesson: null });
+    if (o.lessonOpen) { const l = S.LESSONS[st.lesson], i = st.lesson;
+      o.ls = Object.assign(tagOf(l), { title: l[L].t, ex: l[L].ex, eg: l[L].eg, exo: l[L].exo, q: l[L].q, ref: l.ref, readBtn: d.read[i] ? '✓ ' + t.read : t.markRead, markRead: () => { this.upd(x => { x.read[i] = true; }); this.setState({ lesson: null }); } }); }
+
+    // Coach
+    const cs = st.coach;
+    o.coachIdle = !cs; o.coachActive = !!cs;
+    o.coachHead = cs ? S.COACH[cs.sit][L] : t.coachPick; o.coachSubline = cs ? t.coachSub : t.coachSub;
+    o.coachSits = S.COACH.map((c, i) => ({ label: c[L], open: () => this.setState({ coach: { sit: i, step: 0, a: ['', '', [], '', '', ''], int: 5, draft: '' } }) }));
+    o.coachHist = (d.coachLog || []).slice(-4).reverse().map(h => ({ date: this.parse(h.date).toLocaleDateString(L === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }), label: S.COACH[h.sit][L] }));
+    o.hasCoachHist = o.coachHist.length > 0;
+    o.coachReset = () => this.setState({ coach: null });
+    if (cs) {
+      const emoStr = a => (a[2].length ? a[2].map(i => t.emotions[i]).join(', ') : '—') + ' · ' + cs.int + '/10';
+      o.coachThread = [0, 1, 2, 3, 4, 5].filter(s => s < cs.step).map(s => ({ q: t.coachQ[s], a: s === 2 ? emoStr(cs.a) : (cs.a[s] || '—') }));
+      o.coachAsking = cs.step < 6; o.coachDone = cs.step >= 6;
+      o.coachQ = t.coachQ[Math.min(5, cs.step)]; o.coachIsEmo = cs.step === 2; o.coachIsText = cs.step !== 2;
+      o.coachDraft = cs.draft; o.onCoachDraft = e => { const v = e.target.value; this.setState(s => ({ coach: Object.assign({}, s.coach, { draft: v }) })); };
+      o.coachInt = cs.int; o.onCoachInt = e => { const v = +e.target.value; this.setState(s => ({ coach: Object.assign({}, s.coach, { int: v }) })); };
+      o.emoChips = t.emotions.map((m, i) => chip(m, cs.a[2].indexOf(i) >= 0, () => this.setState(s => { const a = s.coach.a.slice(); a[2] = a[2].slice(); tog(a[2], i); return { coach: Object.assign({}, s.coach, { a }) }; })));
+      const adv = keep => this.setState(s => { const a = s.coach.a.slice(); if (s.coach.step !== 2) a[s.coach.step] = keep ? s.coach.draft.trim() : ''; return { coach: Object.assign({}, s.coach, { a, step: s.coach.step + 1, draft: '' }) }; });
+      o.coachNext = () => adv(true); o.coachSkip = () => adv(false);
+      const sit = S.COACH[cs.sit];
+      o.cSum = { facts: cs.a[0] || '—', interp: cs.a[1] || '—', ctrl: cs.a[4] || '—', nctrl: cs.a[5] || '—', push: sit['p' + L], reframe: sit['r' + L], action: sit['a' + L] };
+      o.coachSave = () => { this.upd(x => { x.coachLog = (x.coachLog || []).concat([{ date: tk, sit: cs.sit, a: cs.a, int: cs.int }]); }); this.setState({ coach: null }); this.toast(t.toastSaved); };
+    }
+
+    // Settings
+    o.settingsOpen = st.settings; o.closeSettings = () => this.setState({ settings: false, confirmDel: false });
+    o.themeSeg = [seg(t.dark, p.theme !== 'light', () => setP(x => { x.theme = 'dark'; })), seg(t.light, p.theme === 'light', () => setP(x => { x.theme = 'light'; }))];
+    const dk = p.theme !== 'light';
+    o.accentSeg = [Object.assign(seg(t.sage, p.accent !== 'blue', () => setP(x => { x.accent = 'sage'; })), { dot: dk ? '#a5c3a7' : '#4c7055' }), Object.assign(seg(t.blue, p.accent === 'blue', () => setP(x => { x.accent = 'blue'; })), { dot: dk ? '#93b1e3' : '#2d5494' })];
+    o.levelRows = S.CATS.map((c, i) => ({ label: c[L], lvl: String(d.levels[i]), name: S.LEVELS[d.levels[i] - 1][L], dec: () => this.upd(x => { x.levels[i] = Math.max(1, x.levels[i] - 1); }), inc: () => this.upd(x => { x.levels[i] = Math.min(5, x.levels[i] + 1); }) }));
+    o.repeatPhase = () => this.shiftPhase(-1); o.nextPhase = () => this.shiftPhase(1);
+    o.exportData = () => this.exportData(); o.pickImport = () => this.fileRef.current && this.fileRef.current.click(); o.onImport = e => this.onImport(e);
+    o.loadDemo = () => this.loadDemo();
+    o.confirmDel = st.confirmDel; o.notConfirmDel = !st.confirmDel;
+    o.askDelete = () => this.setState({ confirmDel: true }); o.cancelDelete = () => this.setState({ confirmDel: false });
+    o.doDelete = () => { try { localStorage.removeItem('sf.v2'); } catch (e) {} const fr = this.fresh(); fr.profile.lang = p.lang; this.setState({ d: fr, settings: false, confirmDel: false, ob: 0, tab: 'today', sheet: null, coach: null }); this.toast(t.toastDeleted); };
+    o.scrollRef = this.scrollRef; o.fileRef = this.fileRef;
+    return o;
+  }
+}
+</script>
+</body>
+</html>
