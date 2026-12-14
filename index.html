@@ -54,6 +54,8 @@ input[type=time]{color-scheme:dark}
 <script src="sf-data.js"></script>
 <script src="missions.js"></script>
 <script src="coach.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="sb.js"></script>
 </helmet>
 <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--outer);padding:{{ outerPad }}">
 <div style="{{ phoneStyle }}">
@@ -151,6 +153,30 @@ input[type=time]{color-scheme:dark}
 </div>
 
 <button onClick="{{ obNext }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:16px;font-weight:500;margin-top:12px">{{ obNextLabel }}</button>
+</div>
+</sc-if>
+
+<!-- ACCOUNT (sign up / sign in) -->
+<sc-if value="{{ showAuth }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:{{ topPad }} 24px {{ botPad }};animation:sfFade .4s ease;background:var(--bg);z-index:45">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding-bottom:12px">
+<span style="font-size:11px;letter-spacing:.24em;color:var(--ac);font-weight:600">SOCIAL FREEDOM</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:42px;line-height:1.04;letter-spacing:-.02em">{{ au.title }}</h1>
+<p style="margin:0;color:var(--mu);font-size:15px;line-height:1.55">{{ au.sub }}</p>
+<form onSubmit="{{ au.submit }}" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+<sc-if value="{{ au.isSignup }}"><input value="{{ au.name }}" onChange="{{ au.onName }}" autocomplete="given-name" placeholder="First name" aria-label="First name" style="height:52px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);padding:0 16px;font-size:16px;color:var(--tx)"></sc-if>
+<input type="email" value="{{ au.email }}" onChange="{{ au.onEmail }}" autocomplete="email" placeholder="Email" aria-label="Email" style="height:52px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);padding:0 16px;font-size:16px;color:var(--tx)">
+<sc-if value="{{ au.hasPw }}"><input type="password" value="{{ au.pw }}" onChange="{{ au.onPw }}" autocomplete="{{ au.pwAuto }}" placeholder="Password (6+ characters)" aria-label="Password" style="height:52px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);padding:0 16px;font-size:16px;color:var(--tx)"></sc-if>
+<sc-if value="{{ au.hasErr }}"><span role="alert" style="font-size:13px;line-height:1.45;color:#9a3b2c">{{ au.err }}</span></sc-if>
+<sc-if value="{{ au.hasInfo }}"><span role="status" style="font-size:13px;line-height:1.45;color:var(--ac);font-weight:500">{{ au.info }}</span></sc-if>
+<button type="submit" style="height:56px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-family:Newsreader,Georgia,serif;font-size:19px;opacity:{{ au.op }}">{{ au.btn }}</button>
+</form>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px">
+<button onClick="{{ au.switch1 }}" style="min-height:40px;border:none;background:transparent;color:var(--tx);font-size:14px;font-weight:500;text-decoration:underline">{{ au.switch1Label }}</button>
+<sc-if value="{{ au.showForgot }}"><button onClick="{{ au.forgot }}" style="min-height:40px;border:none;background:transparent;color:var(--mu);font-size:14px">Forgot password?</button></sc-if>
+</div>
+<button onClick="{{ au.skip }}" style="min-height:40px;border:none;background:transparent;color:var(--mu);font-size:13px">{{ au.skipLabel }}</button>
+</div>
 </div>
 </sc-if>
 
@@ -488,6 +514,75 @@ input[type=time]{color-scheme:dark}
 </div>
 </sc-if>
 
+<!-- COMMUNITY -->
+<sc-if value="{{ isCommunity }}">
+<div style="position:relative;margin:0 -20px;padding:0 20px;overflow:hidden;animation:sfIn .35s ease">
+<div aria-hidden="true" style="position:absolute;right:-90px;top:-24px;width:240px;height:240px;border-radius:50%;background:var(--acS);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ac);margin-top:6px">Community</span>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:36px;line-height:1.06;letter-spacing:-.02em">{{ cm.title }}</h1>
+<p style="margin:0;font-size:14px;line-height:1.5;color:var(--mu)">{{ cm.sub }}</p>
+
+<sc-if value="{{ cm.needAccount }}">
+<button onClick="{{ cm.openAuth }}" style="height:54px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-family:Newsreader,Georgia,serif;font-size:18px">Create account or sign in</button>
+</sc-if>
+
+<sc-if value="{{ cm.loading }}"><span role="status" style="font-size:14px;color:var(--mu)">Loading your crew…</span></sc-if>
+<sc-if value="{{ cm.hasErr }}"><span role="alert" style="font-size:13px;color:#9a3b2c">{{ cm.err }}</span></sc-if>
+
+<sc-if value="{{ cm.hasGroups }}">
+<sc-if value="{{ cm.multi }}">
+<div style="display:flex;gap:6px;overflow-x:auto">
+<sc-for list="{{ cm.tabs }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.pick }}" style="flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ g.bd }};background:{{ g.bg }};color:{{ g.fg }};font-size:13px;font-weight:600">{{ g.name }}</button></sc-for>
+</div>
+</sc-if>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:32px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;box-shadow:0 14px 40px rgba(60,45,20,.10)">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:22px">{{ cm.groupName }}</span>
+<span style="font-size:12px;color:var(--mu)">Today</span>
+</div>
+<sc-for list="{{ cm.board }}" as="p" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)">
+<div aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:flex;align-items:center;justify-content:center;font-family:Newsreader,Georgia,serif;font-size:18px">{{ p.initial }}</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:15px;font-weight:600">{{ p.name }}</span><span style="font-size:13px;color:var(--mu);white-space:nowrap">{{ p.right }}</span></div>
+<div role="img" aria-label="{{ p.aria }}" style="display:flex;gap:4px"><sc-for list="{{ p.dots }}" as="dt" hint-placeholder-count="5"><span style="flex:1;height:6px;border-radius:6px;background:{{ dt.bg }}"></span></sc-for></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background:var(--acS);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:600">Invite a friend</span>
+<span style="font-size:13px;line-height:1.5;color:var(--tx);opacity:.85">They open the link, create an account and land in your group. Or they type the code in Community.</span>
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:28px;letter-spacing:.12em">{{ cm.code }}</span>
+<button onClick="{{ cm.share }}" style="margin-left:auto;height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">Share invite</button>
+</div>
+</div>
+<button onClick="{{ cm.refresh }}" style="align-self:center;height:40px;padding:0 14px;border:none;background:transparent;color:var(--mu);font-size:13px">Refresh</button>
+</sc-if>
+
+<sc-if value="{{ cm.showForms }}">
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:600">{{ cm.joinTitle }}</span>
+<div style="display:flex;gap:8px">
+<input value="{{ cm.codeIn }}" onChange="{{ cm.onCode }}" placeholder="Invite code" aria-label="Invite code" autocapitalize="characters" style="flex:1;min-width:0;height:48px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);padding:0 14px;font-size:16px;letter-spacing:.08em;color:var(--tx)">
+<button onClick="{{ cm.join }}" style="height:48px;padding:0 18px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">Join</button>
+</div>
+</div>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:600">{{ cm.createTitle }}</span>
+<div style="display:flex;gap:8px">
+<input value="{{ cm.nameIn }}" onChange="{{ cm.onName }}" placeholder="Group name, e.g. Bali crew" aria-label="Group name" style="flex:1;min-width:0;height:48px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);padding:0 14px;font-size:16px;color:var(--tx)">
+<button onClick="{{ cm.create }}" style="height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px;font-weight:500">Create</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ cm.hasGroups }}"><button onClick="{{ cm.toggleForms }}" style="align-self:center;height:40px;padding:0 14px;border:none;background:transparent;color:var(--mu);font-size:13px;text-decoration:underline">{{ cm.formsLabel }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+
 <!-- COACH -->
 <sc-if value="{{ isCoach }}">
 <div style="display:flex;flex-direction:column;gap:14px;animation:sfIn .35s ease">
@@ -567,6 +662,7 @@ input[type=time]{color-scheme:dark}
 <!-- TAB BAR -->
 <div style="position:absolute;left:0;right:0;bottom:0;padding:8px 10px {{ botPad }};background:var(--bg);border-top:1px solid var(--ln);display:flex;z-index:20">
 <button onClick="{{ go.today }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.today }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><circle cx="11" cy="11" r="7.5"></circle><circle cx="11" cy="11" r="2.5" style="fill:currentColor;stroke:none"></circle></svg><span>{{ t.tabToday }}</span></button>
+<button onClick="{{ go.community }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.community }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><circle cx="8" cy="8" r="3"></circle><circle cx="15" cy="9.5" r="2.5"></circle><path d="M2.5 18c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"></path><path d="M13.5 13.6c.5-.1 1-.1 1.5-.1 2.2 0 3.8 1.3 4.5 3.5"></path></svg><span>Crew</span></button>
 <button onClick="{{ go.journey }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.journey }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="3" y="12" width="3.5" height="7" rx="1"></rect><rect x="9.25" y="8" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1"></rect></svg><span>{{ t.tabJourney }}</span></button>
 <button onClick="{{ go.journal }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.journal }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="4" y="3" width="14" height="16" rx="3"></rect><line x1="8" y1="8.5" x2="14" y2="8.5"></line><line x1="8" y1="12.5" x2="12.5" y2="12.5"></line></svg><span>{{ t.tabJournal }}</span></button>
 <button onClick="{{ go.learn }}" style="flex:1;height:52px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ tabC.learn }};font-size:10.5px;font-weight:500;transition:color .2s"><svg width="22" height="22" viewBox="0 0 22 22" style="fill:none;stroke:currentColor;stroke-width:1.5"><path d="M11 3 L19 11 L11 19 L3 11 Z"></path></svg><span>{{ t.tabLearn }}</span></button>
@@ -667,6 +763,32 @@ input[type=time]{color-scheme:dark}
 <div style="display:flex;flex-direction:column;gap:22px;margin-top:22px">
 
 <div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">Account</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px">{{ ac.line1 }}</span><span style="font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis">{{ ac.line2 }}</span></div>
+<button onClick="{{ ac.btn }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:13px;font-weight:500;white-space:nowrap">{{ ac.btnLabel }}</button>
+</div>
+</div>
+
+<sc-if value="{{ ac.signedIn }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">Notifications</span>
+<div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{ nt.hint }}"><span style="font-size:13px;line-height:1.45;color:var(--mu)">{{ nt.hintText }}</span></sc-if>
+<label style="display:flex;align-items:center;gap:10px;font-size:15px"><input type="checkbox" checked="{{ nt.morning }}" onChange="{{ nt.onMorning }}" style="width:20px;height:20px;accent-color:var(--ac)"><span style="flex:1">Morning: today's missions</span>
+<select value="{{ nt.mh }}" onChange="{{ nt.onMh }}" aria-label="Morning time" style="height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:15px;color:var(--tx)"><sc-for list="{{ nt.hours }}" as="h" hint-placeholder-count="24"><option value="{{ h.v }}">{{ h.l }}</option></sc-for></select></label>
+<label style="display:flex;align-items:center;gap:10px;font-size:15px"><input type="checkbox" checked="{{ nt.evening }}" onChange="{{ nt.onEvening }}" style="width:20px;height:20px;accent-color:var(--ac)"><span style="flex:1">Evening: crew scores</span>
+<select value="{{ nt.eh }}" onChange="{{ nt.onEh }}" aria-label="Evening time" style="height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:15px;color:var(--tx)"><sc-for list="{{ nt.hours }}" as="h" hint-placeholder-count="24"><option value="{{ h.v }}">{{ h.l }}</option></sc-for></select></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onClick="{{ nt.save }}" style="height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--ac);color:var(--acT);font-size:14px;font-weight:500">{{ nt.saveLabel }}</button>
+<sc-if value="{{ nt.on }}"><button onClick="{{ nt.test }}" style="height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;font-size:14px">Send a test</button>
+<button onClick="{{ nt.off }}" style="height:44px;padding:0 14px;border:none;background:transparent;color:var(--mu);font-size:14px">Turn off</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="display:flex;flex-direction:column;gap:10px">
 <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500">Your level</span>
 <div style="background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px">
 <span style="flex:1;font-size:15px">{{ setLevel }}</span>
@@ -744,7 +866,7 @@ input[type=time]{color-scheme:dark}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showFrame&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { ready: false, d: null, focus: null, cheer: null, as: null, asAns: [], tab: 'today', ob: 0, sheet: null, lesson: null, settings: false, coach: null, period: 30, jDate: null, framed: true, toast: null, confirmDel: false };
+  state = { ready: false, d: null, focus: null, cheer: null, as: null, asAns: [], sbReady: false, sbTick: 0, authOpen: false, noAcct: false, au: { mode: 'signup', name: '', email: '', pw: '', busy: false, err: '', info: '' }, comm: { loading: false, groups: [], boards: {}, sel: null, err: '', codeIn: '', nameIn: '', forms: false }, nt: null, tab: 'today', ob: 0, sheet: null, lesson: null, settings: false, coach: null, period: 30, jDate: null, framed: true, toast: null, confirmDel: false };
   scrollRef = React.createRef();
   fileRef = React.createRef();
 
@@ -788,32 +910,63 @@ class Component extends DCLogic {
   rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   save(d) { d.updatedAt = Date.now(); this.setState({ d }); try { localStorage.setItem('sf.v2', JSON.stringify(d)); } catch (e) {} this.cloudSave(d); }
-  async cloudInit() {
+  cloudInit() {
+    const SB = window.SF_SB; if (!SB || !SB.available) return;
+    let noAcct = false; try { noAcct = localStorage.getItem('sf.noacct') === '1'; } catch (e) {}
+    try { const q = new URLSearchParams(location.search); const j = q.get('join'); if (j) { localStorage.setItem('sf.join', j.toUpperCase()); noAcct = false; history.replaceState(null, '', location.pathname); } } catch (e) {}
+    this.setState({ noAcct });
+    this._sb = { off: SB.onChange(() => {
+      const was = this._signedIn; this._signedIn = SB.signedIn;
+      this.setState(s => ({ sbReady: true, sbTick: s.sbTick + 1 }));
+      if (SB.signedIn && !was) this.afterSignIn();
+      if (!SB.signedIn) { this.synced = false; this.setState(s => ({ comm: Object.assign({}, s.comm, { groups: [], boards: {}, sel: null }) })); }
+    }) };
+  }
+  async afterSignIn() {
+    const SB = window.SF_SB;
     try {
-      const c = window.claude; if (!c || !c.use) return;
-      const db = await c.use('db'), u = await c.use('user'); if (!db || !u) return;
-      const id = await u.id(); if (!id) return;
-      this.cdoc = db.doc('data/users/' + id + '/state');
-      const snap = await this.cdoc.get();
+      const remote = await SB.pull();
       const ld = this.state.d;
-      if (snap.exists) {
-        const v = snap.data(); let rd = null; try { rd = JSON.parse(v.json); } catch (e) {}
-        if (rd && rd.profile && (!ld || !ld.onboarded || (rd.updatedAt || 0) > (ld.updatedAt || 0))) {
-          rd.profile.lang = 'en'; rd.profile.theme = 'light';
-          this.cloudReady = true; this.pend = null;
-          this.setState({ d: rd }, () => { try { localStorage.setItem('sf.v2', JSON.stringify(rd)); } catch (e) {} this.ensureToday(); });
-          return;
-        }
-      } else if (snap.metadata && snap.metadata.fromCache) { return; }
-      this.cloudReady = true;
-      const cur = this.pend || (ld && ld.onboarded ? ld : null);
-      if (cur) this.cloudSave(cur);
-    } catch (e) {}
+      if (remote && remote.data && remote.data.profile && (!ld.onboarded || !(ld.mp && ld.mp.assessed) || Number(remote.updated_at) > (ld.updatedAt || 0))) {
+        const rd = remote.data; rd.profile.lang = 'en'; rd.profile.theme = 'light';
+        this.synced = true;
+        this.setState({ d: rd, authOpen: false }, () => { try { localStorage.setItem('sf.v2', JSON.stringify(rd)); } catch (e) {} this.ensureToday(); this.pushScoreNow(); });
+      } else {
+        this.synced = true; this.setState({ authOpen: false });
+        if (ld && ld.onboarded) { SB.push(ld).catch(() => {}); this.pushScoreNow(); }
+      }
+    } catch (e) { this.synced = true; }
+    let code = null; try { code = localStorage.getItem('sf.join'); } catch (e) {}
+    if (code) { try { await SB.joinGroup(code); this.toast('You joined the group'); this.setState({ tab: 'community' }); } catch (e) { this.toast(e.message); } try { localStorage.removeItem('sf.join'); } catch (e) {} }
+    this.loadComm();
   }
   cloudSave(d) {
-    this.pend = d; if (!this.cdoc || !this.cloudReady) return;
+    const SB = window.SF_SB; if (!SB || !SB.signedIn || !this.synced) return;
     clearTimeout(this.ct);
-    this.ct = setTimeout(() => { const x = this.pend; if (!x) return; this.pend = null; this.cdoc.set({ json: JSON.stringify(x), updatedAt: x.updatedAt || Date.now() }).catch(() => { this.pend = this.pend || x; }); }, 800);
+    this.ct = setTimeout(() => { SB.push(this.state.d).catch(() => {}); this.pushScoreNow(); }, 1200);
+  }
+  pushScoreNow() {
+    const SB = window.SF_SB, d = this.state.d; if (!SB || !SB.signedIn || !d) return;
+    const k = this.tk(), day = d.days[k], ms = day && day.missions ? day.missions : []; if (!ms.length) return;
+    const done = ms.filter(m => m.status === 'done'), r = done.filter(m => m.rating);
+    SB.pushScore(k, done.length, ms.length, r.length ? Math.round(r.reduce((a, m) => a + m.rating, 0) / r.length * 10) / 10 : null, d.mp ? d.mp.level : null).catch(() => {});
+  }
+  async loadComm(sel) {
+    const SB = window.SF_SB; if (!SB || !SB.signedIn) return;
+    this.setState(s => ({ comm: Object.assign({}, s.comm, { loading: !s.comm.groups.length, err: '' }) }));
+    try {
+      const groups = await SB.myGroups();
+      const pick = sel || this.state.comm.sel || (groups[0] && groups[0].id) || null;
+      const boards = Object.assign({}, this.state.comm.boards);
+      if (pick) boards[pick] = await SB.groupBoard(pick, this.tk());
+      this.setState(s => ({ comm: Object.assign({}, s.comm, { loading: false, groups, boards, sel: pick }) }));
+    } catch (e) { this.setState(s => ({ comm: Object.assign({}, s.comm, { loading: false, err: 'Could not load your crew. Check your connection.' }) })); }
+  }
+  setAu(patch) { this.setState(s => ({ au: Object.assign({}, s.au, patch) })); }
+  setComm(patch) { this.setState(s => ({ comm: Object.assign({}, s.comm, patch) })); }
+  async loadNt() {
+    const SB = window.SF_SB; if (!SB || !SB.signedIn) return;
+    try { const r = await SB.pushStatus(); this.setState({ nt: { on: !!r.on, morning: r.on ? r.morning : true, evening: r.on ? r.evening : true, mh: r.on ? r.morning_hour : 8, eh: r.on ? r.evening_hour : 21, busy: false } }); } catch (e) { this.setState({ nt: { on: false, morning: true, evening: true, mh: 8, eh: 21 } }); }
   }
   upd(fn) { const d = JSON.parse(JSON.stringify(this.state.d)); fn(d); this.save(d); return d; }
   toast(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: null }), 2000); }
@@ -1041,6 +1194,39 @@ class Component extends DCLogic {
     o.envChips = S.ENVS.map(e => chip(e[L], p.envs.indexOf(e.key) >= 0, () => setP(x => tog(x.envs, e.key))));
 
     o.showOnboarding = false;
+    {
+      const SB = window.SF_SB;
+      o.showAuth = !!(SB && SB.available && st.sbReady && !SB.signedIn && (st.authOpen || !st.noAcct));
+      if (o.showAuth) {
+        const A = st.au, mode = A.mode;
+        const titles = { signup: 'Create your account', signin: 'Welcome back', reset: 'Reset your password' };
+        const subs = { signup: 'Your progress syncs across phones and you can join your friends in Crew. Takes 20 seconds.', signin: 'Sign in to get your missions, levels and crew back.', reset: "Enter your email and we'll send you a link to set a new password." };
+        let joining = false; try { joining = !!localStorage.getItem('sf.join'); } catch (e) {}
+        o.au = { title: titles[mode], sub: joining && mode === 'signup' ? "You've been invited to a crew. Create your account to join it." : subs[mode],
+          isSignup: mode === 'signup', hasPw: mode !== 'reset', pwAuto: mode === 'signup' ? 'new-password' : 'current-password',
+          name: A.name, email: A.email, pw: A.pw, hasErr: !!A.err, err: A.err, hasInfo: !!A.info, info: A.info, op: A.busy ? '0.6' : '1',
+          btn: A.busy ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'signin' ? 'Sign in' : 'Send reset link',
+          onName: e => this.setAu({ name: e.target.value }), onEmail: e => this.setAu({ email: e.target.value.trim() }), onPw: e => this.setAu({ pw: e.target.value }),
+          switch1Label: mode === 'signup' ? 'I already have an account' : 'Create a new account',
+          switch1: () => this.setAu({ mode: mode === 'signup' ? 'signin' : 'signup', err: '', info: '' }),
+          showForgot: mode === 'signin', forgot: () => this.setAu({ mode: 'reset', err: '', info: '' }),
+          skipLabel: d.onboarded ? 'Not now, keep using it on this phone only' : 'Skip, use it without an account',
+          skip: () => { try { localStorage.setItem('sf.noacct', '1'); } catch (e) {} this.setState({ noAcct: true, authOpen: false }); },
+          submit: async e => { if (e && e.preventDefault) e.preventDefault(); if (A.busy) return;
+            const em = A.email, pw = A.pw, nm = A.name.trim();
+            if (!/^\S+@\S+\.\S+$/.test(em)) { this.setAu({ err: 'Enter a valid email.' }); return; }
+            if (mode === 'signup' && !nm) { this.setAu({ err: 'Add your first name, your crew will see it.' }); return; }
+            if (mode !== 'reset' && pw.length < 6) { this.setAu({ err: 'Password needs at least 6 characters.' }); return; }
+            this.setAu({ busy: true, err: '', info: '' });
+            try {
+              if (mode === 'signup') { const r = await SB.signUp(nm, em, pw); if (r.needsConfirm) this.setAu({ busy: false, mode: 'signin', info: 'Check your inbox and tap the confirmation link, then come back here and sign in.' }); else this.setAu({ busy: false, pw: '' }); }
+              else if (mode === 'signin') { await SB.signIn(em, pw); this.setAu({ busy: false, pw: '' }); }
+              else { await SB.resetPassword(em); this.setAu({ busy: false, mode: 'signin', info: 'Reset link sent. Check your inbox.' }); }
+            } catch (er) { this.setAu({ busy: false, err: er.message }); } } };
+        o.showAssess = false; o.showMain = false;
+        return o;
+      }
+    }
     const needAs = !d.mp || !d.mp.assessed;
     o.showAssess = needAs || st.as != null; o.showMain = !o.showAssess && !!d.onboarded;
     if (o.showAssess) {
@@ -1085,9 +1271,34 @@ class Component extends DCLogic {
 
     const dn = this.dayNum(d, tk), ph = Math.min(6, Math.ceil(dn / 30)), day = d.days[tk];
     const tab = st.tab;
-    Object.assign(o, { isToday: tab === 'today', isJourney: tab === 'journey', isJournal: tab === 'journal', isLearn: tab === 'learn', isCoach: tab === 'coach' });
+    Object.assign(o, { isCommunity: tab === 'community', isToday: tab === 'today', isJourney: tab === 'journey', isJournal: tab === 'journal', isLearn: tab === 'learn', isCoach: tab === 'coach' });
     o.tabC = {}; o.go = {};
-    ['today', 'journey', 'journal', 'learn', 'coach'].forEach(k => { o.tabC[k] = tab === k ? 'var(--tx)' : 'var(--mu)'; o.go[k] = () => this.setState({ tab: k, jDate: k === 'journal' ? null : st.jDate }); });
+    ['today', 'community', 'journey', 'journal', 'learn', 'coach'].forEach(k => { o.tabC[k] = tab === k ? 'var(--tx)' : 'var(--mu)'; o.go[k] = () => { this.setState({ tab: k, jDate: k === 'journal' ? null : st.jDate }); if (k === 'community') this.loadComm(); }; });
+    {
+      const SB = window.SF_SB, C = st.comm, signed = !!(SB && SB.signedIn);
+      const g = C.groups.find(x => x.id === C.sel) || null, board = (g && C.boards[g.id]) || [];
+      const me = board.find(x => x.me);
+      o.cm = { needAccount: !signed, openAuth: () => { try { localStorage.removeItem('sf.noacct'); } catch (e) {} this.setState({ authOpen: true, noAcct: false }); },
+        loading: signed && C.loading, hasErr: !!C.err, err: C.err, hasGroups: signed && C.groups.length > 0, multi: C.groups.length > 1,
+        title: !signed ? 'Do it together.' : g ? (me && me.done >= 5 ? 'Full house today.' : 'Your crew today') : 'Start your crew.',
+        sub: !signed ? 'Create an account to see your friends\' daily missions and get their score every evening.' : g ? 'Everyone gets an evening notification with the crew\'s scores.' : 'Create a group and invite a friend, or join one with a code.',
+        tabs: C.groups.map(x => ({ name: x.name, pick: () => { this.setComm({ sel: x.id }); this.loadComm(x.id); }, bd: x.id === C.sel ? 'var(--ac)' : 'var(--ln)', bg: x.id === C.sel ? 'var(--ac)' : 'transparent', fg: x.id === C.sel ? 'var(--acT)' : 'var(--tx)' })),
+        groupName: g ? g.name : '', code: g ? g.invite_code : '',
+        board: board.slice().sort((a, b) => b.done - a.done || (b.avg || 0) - (a.avg || 0)).map(p => ({ name: p.me ? p.name + ' (you)' : p.name, initial: (p.name || '?').slice(0, 1).toUpperCase(),
+          avBg: p.me ? 'var(--ac)' : 'var(--sf2)', avFg: p.me ? 'var(--acT)' : 'var(--tx)',
+          right: p.done + '/' + p.total + (p.avg ? ' · ' + p.avg + '★' : '') + ' · ' + p.week + ' this week',
+          aria: p.name + ': ' + p.done + ' of ' + p.total + ' missions today',
+          dots: Array.from({ length: p.total || 5 }, (_, i) => ({ bg: i < p.done ? 'var(--ac)' : 'var(--sf2)' })) })),
+        share: async () => { if (!g) return; const link = SB.inviteLink(g.invite_code), text = 'Join my crew on Social Freedom: 5 missions a day. Code ' + g.invite_code;
+          try { if (navigator.share) { await navigator.share({ title: 'Social Freedom', text, url: link }); return; } } catch (e) { return; }
+          try { await navigator.clipboard.writeText(text + ' ' + link); this.toast('Invite link copied'); } catch (e) { this.toast('Code: ' + g.invite_code); } },
+        refresh: () => this.loadComm(),
+        showForms: signed && (C.groups.length === 0 || C.forms), formsLabel: C.forms ? 'Hide' : 'Join or create another group', toggleForms: () => this.setComm({ forms: !C.forms }),
+        joinTitle: 'Got an invite code?', createTitle: C.groups.length ? 'Create another group' : 'Or start a new group',
+        codeIn: C.codeIn, nameIn: C.nameIn, onCode: e => this.setComm({ codeIn: e.target.value.toUpperCase() }), onName: e => this.setComm({ nameIn: e.target.value }),
+        join: async () => { if (!C.codeIn.trim()) return; try { await SB.joinGroup(C.codeIn); this.setComm({ codeIn: '', forms: false }); this.toast('You joined the group'); this.loadComm(); } catch (e) { this.toast(e.message); } },
+        create: async () => { const n = C.nameIn.trim(); if (!n) { this.toast('Give your group a name'); return; } try { const r = await SB.createGroup(n); this.setComm({ nameIn: '', forms: false, sel: r.id }); this.toast('Group created. Share the invite!'); this.loadComm(r.id); } catch (e) { this.toast(e.message); } } };
+    }
     o.openSettings = () => this.setState({ settings: true, confirmDel: false });
     o.phaseLabel = t.phaseWord + ' ' + ph + ' — ' + S.PHASES[ph - 1].name;
 
@@ -1152,7 +1363,8 @@ class Component extends DCLogic {
     const setM = (i, fn) => this.upd(x => { fn(x.days[tk].missions[i]); });
     if (mfi >= 0) {
       const it = ms[mfi], mm = MS[it.mid] || MS[0];
-      o.m = { title: mm.title, say: mm.say, tip: mm.tip, where: mm.where, lvlName: LV[mm.lvl - 1] };
+      const myName = (window.SF_SB && window.SF_SB.name) || '[your name]';
+      o.m = { title: mm.title, say: mm.say.replace(/\{name\}/g, myName), tip: mm.tip.replace(/\{name\}/g, myName), where: mm.where, lvlName: LV[mm.lvl - 1] };
       o.mHead = 'Mission ' + (mfi + 1) + ' of ' + ms.length + (it.status === 'done' ? ' · done' : it.status === 'skipped' ? ' · skipped' : '');
       const rt = it.rating;
       o.rateLabel = rt ? RL[rt - 1] : '';
@@ -1279,6 +1491,25 @@ class Component extends DCLogic {
 
     // Settings
     o.settingsOpen = st.settings; o.closeSettings = () => this.setState({ settings: false, confirmDel: false });
+    {
+      const SB = window.SF_SB, signed = !!(SB && SB.signedIn);
+      o.ac = { signedIn: signed, line1: signed ? (SB.name || 'Signed in') : 'No account', line2: signed ? SB.email + ' · synced' : 'Data stays on this phone only',
+        btnLabel: signed ? 'Sign out' : 'Sign in',
+        btn: signed ? async () => { await SB.signOut(); this.toast('Signed out'); } : () => { try { localStorage.removeItem('sf.noacct'); } catch (e) {} this.setState({ settings: false, authOpen: true, noAcct: false }); } };
+      if (st.settings && signed && !st.nt && !this._ntLoading) { this._ntLoading = true; setTimeout(() => this.loadNt().then(() => { this._ntLoading = false; }), 0); }
+      const nt = st.nt || { on: false, morning: true, evening: true, mh: 8, eh: 21 };
+      const hrs = []; for (let h = 0; h < 24; h++) hrs.push({ v: String(h), l: (h % 12 || 12) + (h < 12 ? ' am' : ' pm') });
+      const setNt = patch => this.setState(s => ({ nt: Object.assign({}, s.nt || nt, patch) }));
+      const standalone = SB && SB.isStandalone && SB.isStandalone();
+      o.nt = { on: nt.on, morning: nt.morning, evening: nt.evening, mh: String(nt.mh), eh: String(nt.eh), hours: hrs,
+        hint: !standalone || !(SB && SB.pushSupported()), hintText: 'Notifications only work when Social Freedom is opened from its home-screen icon (iPhone: iOS 16.4 or later).',
+        onMorning: e => setNt({ morning: e.target.checked }), onEvening: e => setNt({ evening: e.target.checked }),
+        onMh: e => setNt({ mh: Number(e.target.value) }), onEh: e => setNt({ eh: Number(e.target.value) }),
+        saveLabel: nt.on ? 'Save times' : 'Turn on notifications',
+        save: async () => { try { await SB.enablePush({ morning_hour: nt.mh, evening_hour: nt.eh, morning: nt.morning, evening: nt.evening }); setNt({ on: true }); this.toast(nt.on ? 'Saved' : 'Notifications on'); } catch (e) { this.toast(e.message); } },
+        test: async () => { try { const n = await SB.testPush(); this.toast(n ? 'Test sent' : 'No device found, turn notifications on again'); } catch (e) { this.toast(e.message); } },
+        off: async () => { try { await SB.disablePush(); setNt({ on: false }); this.toast('Notifications off'); } catch (e) { this.toast(e.message); } } };
+    }
     o.themeSeg = [seg(t.dark, p.theme !== 'light', () => setP(x => { x.theme = 'dark'; })), seg(t.light, p.theme === 'light', () => setP(x => { x.theme = 'light'; }))];
     const dk = p.theme !== 'light';
     o.accentSeg = [Object.assign(seg(t.sage, p.accent !== 'blue', () => setP(x => { x.accent = 'sage'; })), { dot: dk ? '#a5c3a7' : '#4c7055' }), Object.assign(seg(t.blue, p.accent === 'blue', () => setP(x => { x.accent = 'blue'; })), { dot: dk ? '#93b1e3' : '#2d5494' })];

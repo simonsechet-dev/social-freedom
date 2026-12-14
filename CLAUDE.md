@@ -14,16 +14,18 @@ A mobile web app (installable on iPhone via Safari > Share > Add to Home Screen)
 - Missions should stay respectful: approach from the front, read signals, leave gracefully, accept a no.
 
 ## Files
-- `index.html` — the whole app: a Claude Design component (`<script type="text/x-dc">` template + `class Component` logic) rendered by `support.js` (Claude Design runtime, React 18). Tabs: Today, Journey, Journal, Learn, Coach; Settings overlay. Older non-mission features (challenges, phases, journal) come from the original v1 app.
+- `index.html` — the whole app: a Claude Design component (`<script type="text/x-dc">` template + `class Component` logic) rendered by `support.js` (Claude Design runtime, React 18). Tabs: Today, Crew, Journey, Journal, Learn, Coach; Settings overlay. Older non-mission features (challenges, phases, journal) come from the original v1 app.
 - `support.js` — Claude Design runtime. Don't edit. React is served from `vendor/` via `window.__resources` (no CDN needed).
 - `sf-data.js` — original v1 data (phases, challenges, lessons, strings FR/EN).
 - `missions.js` — `SF_PROGRAM` (6 levels × 4 weekly focuses) and `SF_MISSIONS` (75 missions: level, where, title, say, tip).
 - `coach.js` — `SF_ASSESS` (8 questions), `SF_ASSESS_AREAS`, `SF_COACH` (obstacle and success advice).
+- `sb.js` — accounts, sync, Crew (community) and push via Supabase (`window.SF_SB`). Guarded against running twice (the runtime can re-run head scripts). Backend details: `supabase/README.md`.
+- `vendor/supabase.js` — Supabase client (UMD).
 - `sw.js` — service worker: opens from cache, refreshes in background. **Bump `VERSION` on every release** or phones keep the old files.
 - `manifest.json`, `icon-*.png` — home-screen install.
 
 ## Data
-Stored per device in `localStorage` key `sf.v2` (falls back to reading `sf.v1`). Main fields: `profile`, `onboarded`, `startDate`, `days[YYYY-MM-DD].missions[] {mid, status open|done|skipped, rating, ob}`, `mp {level, since, assessed, answers, levelUp}`. Settings has Export/Import (JSON backup). Keep keys and ids stable so saved data still loads.
+Signed-in users: the whole object syncs to Supabase `app_state` (last write wins) and today's score goes to `daily_scores` for the Crew tab. Signed-out users (or "Skip"): stored only on the device. Stored per device in `localStorage` key `sf.v2` (falls back to reading `sf.v1`). Main fields: `profile`, `onboarded`, `startDate`, `days[YYYY-MM-DD].missions[] {mid, status open|done|skipped, rating, ob}`, `mp {level, since, assessed, answers, levelUp}`. Settings has Export/Import (JSON backup). Keep keys and ids stable so saved data still loads.
 
 ## Releasing
 1. Edit, then test in a 390×844 headless Chrome (full flow: level test → mission → score → advice), with no console errors.
@@ -33,8 +35,9 @@ Stored per device in `localStorage` key `sf.v2` (falls back to reading `sf.v1`).
 
 ## Roadmap (agreed Dec 2026)
 1. ✅ Faster launch: local React, cache-first service worker.
-2. Accounts + sync across devices (planned: Supabase, email magic-link sign-in, row-level security).
-3. **Community tab**: friends group; see each other's daily score (e.g. "Simon did 4/5"); end-of-day notification; invite more people.
-4. Morning notification with the day's missions (web push, iOS 16.4+ home-screen apps).
-5. Personalise openers with the user's name (currently some say "I'm Simon", mention DJ/Bali) before sharing more widely.
+2. ✅ Accounts (first name, email, password) + sync across devices (Supabase, row-level security).
+3. ✅ **Crew tab** (community): groups with invite code/link, today's score per person, week total; evening notification with the crew's scores.
+4. ✅ Morning notification (web push, iOS 16.4+ home-screen apps), times set in Settings.
+5. ✅ Openers use the user's first name (`{name}` in missions.js).
+Next ideas: reactions/cheers on a friend's score, streaks, weekly crew recap.
 6. Later: rebuild without the Claude Design runtime if it limits auth/community work.

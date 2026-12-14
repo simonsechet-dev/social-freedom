@@ -1,9 +1,9 @@
 // Social Freedom service worker
 // Opens instantly from cache, then refreshes files in the background:
 // a new release shows on the next launch. Bump VERSION on every release.
-const VERSION = 'sf-2026-12-14a';
+const VERSION = 'sf-2026-12-14c';
 const CORE = ['./', 'index.html', 'support.js', 'sf-data.js', 'missions.js', 'coach.js', 'manifest.json',
-  'vendor/react.production.min.js', 'vendor/react-dom.production.min.js', 'icon-180.png', 'icon-192.png'];
+  'vendor/react.production.min.js', 'vendor/react-dom.production.min.js', 'vendor/supabase.js', 'sb.js', 'icon-180.png', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -18,4 +18,15 @@ self.addEventListener('fetch', e => {
     if (hit) { e.waitUntil(net); return hit; }
     return net;
   }));
+});
+
+// Push notifications
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (er) { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Social Freedom', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { for (const c of cs) { if ('focus' in c) return c.focus(); } return self.clients.openWindow(url); }));
 });
